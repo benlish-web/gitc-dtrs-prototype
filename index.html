@@ -1,0 +1,3277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ===== MAZE TRACKING CODE: paste your Maze snippet on the next line (inside <head>) ===== -->
+
+  <!-- ===== END MAZE TRACKING CODE ===== -->
+  <title>GITC Digital Training Record System (DTRS) — Garuda Indonesia Training Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       GARUDA INDONESIA DESIGN SYSTEM TOKENS (GA/)
+       ========================================================================== */
+    :root {
+      --ga-navy-900: #02102B;
+      --ga-navy-800: #002560;
+      --ga-brand-navy: #002561;
+      --ga-primary-600: #0066B3;
+      --ga-primary-hover: #024782;
+      --ga-primary-pressed: #012B55;
+      --ga-tab-indicator: #227BF1;
+
+      --ga-secondary: #009EDB;
+      --ga-bright: #1FC4F4;
+      --ga-orange: #DC501F;
+      --ga-light-orange: #EA6520;
+
+      --ga-neutral-900: #1A1A1A;
+      --ga-neutral-600: #484848;
+      --ga-neutral-500: #7C7C7C;
+      --ga-neutral-300: #AAAAAA;
+      --ga-neutral-100: #E2E2E2;
+      --ga-neutral-50: #F5F5F5;
+      --ga-neutral-0: #FFFFFF;
+
+      --ga-page-tint: #F7F9FD;
+      --ga-surface-border: #E2EAF1;
+      --ga-info-050: #EAF3FC;
+      --ga-info-200: #B1CCEA;
+      --ga-success-600: #01707E;
+      --ga-success-050: #E6F4F5;
+      --ga-error-500: #F4424A;
+      --ga-error-050: #FEF0F1;
+      --ga-warning-050: #FEEEE9;
+      --ga-warning-200: #F1B4A2;
+
+      --ga-dark-label: #D2D5DC;
+      --ga-dark-muted: #A2A6AE;
+      --ga-dark-border: #565961;
+
+      --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-card: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 4px 20px rgba(2, 16, 43, 0.05);
+      --shadow-float: 0 12px 36px rgba(2, 16, 43, 0.16);
+      --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      --transition-smooth: 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      background-color: var(--ga-page-tint);
+      color: var(--ga-neutral-900);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, h5, h6, button, input, select, textarea, th {
+      font-family: var(--font-heading);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all var(--transition-fast);
+    }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    /* ==========================================================================
+       SHARED COMPONENTS: BUTTONS, CARDS, BADGES, INPUTS, TABLES
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn-sm { padding: 7px 14px; font-size: 12.5px; }
+    .btn-xs { padding: 5px 11px; font-size: 11.5px; }
+    .btn-primary {
+      background: var(--ga-primary-600);
+      color: var(--ga-neutral-0);
+      box-shadow: 0 2px 8px rgba(0, 102, 179, 0.25);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--ga-primary-hover); }
+    .btn-primary:active:not(:disabled) { background: var(--ga-primary-pressed); }
+
+    .btn-secondary {
+      background: var(--ga-neutral-0);
+      color: var(--ga-brand-navy);
+      border: 1px solid var(--ga-surface-border);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--ga-info-050); border-color: var(--ga-info-200); }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--ga-neutral-0);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+    }
+    .btn-glass:hover:not(:disabled) { background: rgba(255, 255, 255, 0.2); }
+
+    .btn-danger {
+      background: var(--ga-error-500);
+      color: var(--ga-neutral-0);
+    }
+    .btn-danger:hover:not(:disabled) { background: #D93038; }
+
+    .btn-danger-soft {
+      background: var(--ga-error-050);
+      color: var(--ga-error-500);
+      border: 1px solid #F9C6C9;
+    }
+    .btn-danger-soft:hover:not(:disabled) { background: #FDE0E2; }
+
+    .btn-success {
+      background: var(--ga-success-600);
+      color: var(--ga-neutral-0);
+    }
+    .btn-success:hover:not(:disabled) { background: #015964; }
+
+    .btn-ai {
+      background: linear-gradient(135deg, #0066B3 0%, #009EDB 100%);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(0, 158, 219, 0.3);
+    }
+    .btn-ai:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .card {
+      background: var(--ga-neutral-0);
+      border: 1px solid var(--ga-surface-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 22px 24px;
+    }
+    .card-sm { padding: 16px 18px; border-radius: var(--radius-lg); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-heading);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .badge-success { background: var(--ga-success-050); color: var(--ga-success-600); }
+    .badge-error { background: var(--ga-error-050); color: var(--ga-error-500); }
+    .badge-warning { background: var(--ga-warning-050); color: var(--ga-orange); }
+    .badge-info { background: var(--ga-info-050); color: var(--ga-primary-600); }
+    .badge-neutral { background: var(--ga-neutral-50); color: var(--ga-neutral-600); border: 1px solid var(--ga-neutral-100); }
+    .badge-navy { background: var(--ga-brand-navy); color: #fff; }
+
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dot-success { background: var(--ga-success-600); }
+    .dot-error { background: var(--ga-error-500); }
+    .dot-warning { background: var(--ga-orange); }
+    .dot-info { background: var(--ga-primary-600); }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--ga-surface-border);
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      color: var(--ga-neutral-900);
+      background: var(--ga-neutral-0);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--ga-primary-600);
+      box-shadow: 0 0 0 3px rgba(0, 102, 179, 0.14);
+    }
+    .input:disabled { background: var(--ga-neutral-50); color: var(--ga-neutral-500); }
+
+    .label {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ga-neutral-600);
+      margin-bottom: 6px;
+    }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    thead th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ga-neutral-500);
+      border-bottom: 1px solid var(--ga-surface-border);
+      background: #FAFBFD;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid #EEF2F7;
+      vertical-align: middle;
+    }
+    tbody tr { transition: background var(--transition-fast); }
+    tbody tr:hover { background: #F8FAFE; }
+    tbody tr.row-flagged { background: #FFF5F5; }
+    tbody tr.row-flagged:hover { background: #FFECEE; }
+
+    /* ==========================================================================
+       LOGIN PAGE (OFFICE 365 SSO)
+       ========================================================================== */
+    .login-screen {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #002561 0%, #02102B 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      overflow: hidden;
+      color: #fff;
+    }
+    .login-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+    .login-topbar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+    .login-hero {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+    }
+    .login-hero h1 {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .login-hero p.subtitle {
+      color: var(--ga-dark-label);
+      font-size: 15px;
+      margin: 0 0 28px;
+    }
+    .login-card {
+      background: rgba(2, 16, 43, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(24px);
+      border-radius: 24px;
+      padding: 26px 28px;
+      text-align: left;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .login-tabs {
+      display: flex;
+      gap: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 20px;
+    }
+    .login-tab {
+      padding: 0 2px 10px;
+      color: var(--ga-dark-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+    }
+    .login-tab.active {
+      color: #fff;
+      border-bottom-color: var(--ga-bright);
+    }
+    .login-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .login-input::placeholder { color: rgba(210, 213, 220, 0.6); }
+    .login-input:focus { outline: none; border-color: var(--ga-bright); background: rgba(255, 255, 255, 0.12); }
+
+    .login-error-box {
+      background: rgba(244, 66, 74, 0.16);
+      border: 1px solid rgba(244, 66, 74, 0.55);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: #FFD5D7;
+      font-size: 13px;
+    }
+    .demo-login-panel {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 16px 18px;
+      text-align: left;
+    }
+    .demo-login-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ga-bright);
+      margin-bottom: 10px;
+    }
+    .demo-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       APP SHELL: DARK GLASS NAVBAR + NAVY HEADER BAND
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(2, 16, 43, 0.84);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0066B3 0%, #1FC4F4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(31, 196, 244, 0.35);
+    }
+    .brand-text strong { display: block; font-size: 14px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.1; }
+    .brand-text span { display: block; font-size: 11px; color: var(--ga-dark-muted); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav-link {
+      color: var(--ga-dark-label);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      position: relative;
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .nav-link.active {
+      color: #fff;
+      font-weight: 600;
+      background: rgba(34, 123, 241, 0.2);
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 14px;
+      right: 14px;
+      height: 3px;
+      background: var(--ga-tab-indicator);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .role-switcher {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+    }
+    .role-pill {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ga-dark-label);
+    }
+    .role-pill.active {
+      background: var(--ga-primary-600);
+      color: #fff;
+    }
+    .icon-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .notif-badge {
+      position: absolute;
+      top: -2px; right: -2px;
+      min-width: 18px; height: 18px;
+      border-radius: 99px;
+      background: var(--ga-error-500);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      border: 2px solid var(--ga-navy-900);
+    }
+    .avatar-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    .avatar-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .avatar-circle {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--ga-secondary);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Header Band */
+    .header-band {
+      background: linear-gradient(135deg, #002561 0%, #02102B 100%);
+      color: #fff;
+      padding: 28px 28px 72px;
+      position: relative;
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ga-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .header-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .header-sub {
+      color: var(--ga-dark-label);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* Main Content Container */
+    .main-container {
+      max-width: 1320px;
+      margin: -48px auto 48px;
+      padding: 0 24px;
+      position: relative;
+      z-index: 5;
+      transition: max-width var(--transition-smooth);
+    }
+    .main-container.tablet-frame {
+      max-width: 1080px;
+      background: var(--ga-page-tint);
+      border: 8px solid #162238;
+      border-radius: 32px;
+      padding: 20px 22px 28px;
+      margin-top: -36px;
+      box-shadow: 0 24px 60px rgba(2, 16, 43, 0.22);
+    }
+
+    /* Grids */
+    .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 22px; }
+    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-main-side { display: grid; grid-template-columns: 1.65fr 1fr; gap: 22px; align-items: start; }
+    .grid-side-main { display: grid; grid-template-columns: 320px 1fr; gap: 22px; align-items: start; }
+    .grid-report-3 { display: grid; grid-template-columns: 300px 1fr 310px; gap: 20px; align-items: start; }
+
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--ga-surface-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kpi-value { font-family: var(--font-heading); font-size: 28px; font-weight: 800; color: var(--ga-brand-navy); line-height: 1.1; }
+    .kpi-label { font-size: 12.5px; color: var(--ga-neutral-500); margin-top: 4px; font-weight: 500; }
+
+    /* Sub-tabs */
+    .subtabs {
+      display: inline-flex;
+      background: #fff;
+      border: 1px solid var(--ga-surface-border);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+      flex-wrap: wrap;
+    }
+    .subtab {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ga-neutral-600);
+    }
+    .subtab:hover { color: var(--ga-brand-navy); background: var(--ga-page-tint); }
+    .subtab.active { background: var(--ga-primary-600); color: #fff; }
+
+    /* ==========================================================================
+       DRAWERS, MODALS, DROPDOWNS & TOASTS
+       ========================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 16, 43, 0.48);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: flex;
+      justify-content: flex-end;
+      animation: fadeIn 200ms ease-out;
+    }
+    .overlay-center {
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .drawer {
+      width: 100%;
+      max-width: 460px;
+      height: 100%;
+      background: #fff;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      animation: slideInRight 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--ga-surface-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .drawer-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .drawer-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--ga-surface-border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: #FAFBFD;
+    }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: popIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .notif-dropdown {
+      position: fixed;
+      top: 72px;
+      right: 24px;
+      width: 370px;
+      max-width: calc(100vw - 32px);
+      background: #fff;
+      border: 1px solid var(--ga-surface-border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-float);
+      z-index: 55;
+      overflow: hidden;
+      animation: popIn 180ms ease-out;
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      background: var(--ga-navy-900);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid var(--ga-bright);
+      animation: slideUp 220ms ease-out;
+    }
+    .toast.toast-error { border-left-color: var(--ga-error-500); }
+    .toast.toast-success { border-left-color: #20C997; }
+
+    /* ==========================================================================
+       TRAINEE MOBILE APP VIEWPORT
+       ========================================================================== */
+    .mobile-stage {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 24px 16px 40px;
+      background: radial-gradient(circle at top, #E4EEF9 0%, #F7F9FD 65%);
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 405px;
+      min-height: 740px;
+      background: var(--ga-page-tint);
+      border-radius: 40px;
+      border: 10px solid #0E1A30;
+      box-shadow: 0 28px 70px rgba(2, 16, 43, 0.24);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+    .phone-status {
+      background: var(--ga-brand-navy);
+      color: #fff;
+      padding: 10px 22px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .phone-screen {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 16px;
+    }
+    .phone-bottom-nav {
+      background: #fff;
+      border-top: 1px solid var(--ga-surface-border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 6px 12px;
+    }
+    .phone-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ga-neutral-500);
+      padding: 4px 2px;
+    }
+    .phone-tab.active { color: var(--ga-primary-600); }
+
+    /* QR Scanner Animation */
+    .scanner-box {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 16px auto;
+      border-radius: 24px;
+      background: #0A1628;
+      overflow: hidden;
+      border: 3px solid var(--ga-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scan-line {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      height: 3px;
+      background: var(--ga-bright);
+      box-shadow: 0 0 14px var(--ga-bright);
+      animation: scanMove 2.2s infinite ease-in-out;
+    }
+
+    /* Bar Chart */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      height: 150px;
+      padding-top: 20px;
+    }
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .bar-fill {
+      width: 100%;
+      max-width: 36px;
+      border-radius: 8px 8px 4px 4px;
+      background: linear-gradient(180deg, #009EDB 0%, #0066B3 100%);
+      transition: height 400ms ease;
+    }
+    .bar-val { font-size: 11px; font-weight: 700; color: var(--ga-brand-navy); }
+    .bar-lbl { font-size: 11px; color: var(--ga-neutral-500); }
+
+    /* Signature Pad */
+    .sig-canvas {
+      width: 100%;
+      height: 170px;
+      border: 2px dashed var(--ga-info-200);
+      border-radius: 16px;
+      background: #FAFBFD;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes scanMove {
+      0%, 100% { top: 14%; }
+      50% { top: 82%; }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-main-side, .grid-side-main, .grid-report-3 { grid-template-columns: 1fr; }
+      .role-switcher { display: none; }
+    }
+    @media (max-width: 720px) {
+      .kpi-grid-3, .kpi-grid-4, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .navbar { padding: 0 14px; }
+      .header-band { padding: 20px 16px 64px; }
+      .main-container { padding: 0 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script>
+    /* ==========================================================================
+       INLINE SVG ICONS (Zero external icon dependencies)
+       ========================================================================== */
+    const ICONS = {
+      plane: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
+      bell: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`,
+      sparkle: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>`,
+      qr: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>`,
+      check: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+      x: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+      alert: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>`,
+      download: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>`,
+      tablet: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>`,
+      home: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+      calendar: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`,
+      history: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>`,
+      user: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+      send: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
+      microsoft: `<svg width="16" height="16" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>`
+    };
+
+    /* ==========================================================================
+       SHARED APPLICATION STATE (Connected across all 3 roles)
+       ========================================================================== */
+    const DEMO_USERS = {
+      'rina.wulandari@garuda-indonesia.com': {
+        role: 'INSTRUCTOR', name: 'Rina Wulandari', shortName: 'Rina', initials: 'RW',
+        email: 'rina.wulandari@garuda-indonesia.com', nip: '198804122010', title: 'Senior Instructor · GITC'
+      },
+      'budi.santoso@garuda-indonesia.com': {
+        role: 'HEAD_DIVISION', name: 'Budi Santoso', shortName: 'Budi', initials: 'BS',
+        email: 'budi.santoso@garuda-indonesia.com', nip: '197803112002', title: 'FA Training Head Division'
+      },
+      'eko.saputra@garuda-indonesia.com': {
+        role: 'TRAINEE', name: 'Eko Saputra', shortName: 'Eko', initials: 'ES',
+        email: 'eko.saputra@garuda-indonesia.com', nip: '199808302021', title: 'Purser · Base DPS'
+      }
+    };
+
+    const state = {
+      currentUser: null,
+      loginTab: 'signin',
+      loginEmail: '',
+      loginError: null,
+
+      // Navigation
+      instructorView: 'dashboard',
+      instructorMode: 'web', // 'web' | 'tablet'
+      instructorScheduleTab: 'list', // 'list' | 'calendar' | 'roster'
+      instructorAttTab: 'qr', // 'qr' | 'monitor' | 'remedial'
+      selectedSessionId: 'SES01',
+      scheduleFilterClass: 'ALL',
+      scheduleFilterStatus: 'ALL',
+      monitorFilterFlagged: false,
+      monitorSearch: '',
+      reportHistoryFilter: 'ALL',
+
+      headView: 'dashboard',
+      headRecordsTab: 'validation', // 'validation' | 'ai_findings'
+      headComplianceTab: 'mandatory', // 'mandatory' | 'fac_risk'
+      headReportsTab: 'create', // 'create' | 'history'
+      headMasterView: 'overview', // 'overview' | 'master_record' | 'master_data'
+      headMasterDataTab: 'classes',
+      valFilterFlagged: false,
+      valSelectedIds: [],
+      facRiskFilter: 'ALL',
+      selectedFacRiskId: 'FR01',
+      masterSearch: '',
+      masterFilterClass: 'ALL',
+
+      traineeView: 'home',
+      traineeExamAnswers: {},
+      traineeExamSubmitted: false,
+      traineeExamScore: null,
+      traineeExamTimer: 3600,
+      traineeSelectedHistoryId: null,
+
+      // UI Overlays
+      notifOpen: false,
+      aiDrawerOpen: false,
+      modal: null, // { type, payload }
+      drawer: null, // { type, payload }
+
+      // QR Live State
+      qrSecondsLeft: 272,
+      qrToken: 'GITC-SEP-2407-88A9F2',
+      qrClosed: false,
+      examOpen: true,
+
+      // Digital Signature
+      signatureSaved: true,
+      signatureDataUrl: null,
+
+      // AI Assistant Chat
+      aiMessages: [],
+      aiInput: '',
+
+      // Live Data
+      sessions: [
+        { id: 'SES01', batch: 'FA-REC-24-07', material: 'Safety & Emergency Procedures', date: 'Mon, 30 Nov 2026', time: '08:00–10:00', room: 'Room B-201', instructor: 'Rina Wulandari', enrolled: 30, scanned: 28, status: 'ONGOING', reportStatus: 'DRAFT' },
+        { id: 'SES02', batch: 'FA-INI-24-03', material: 'Dangerous Goods Regulations', date: 'Mon, 30 Nov 2026', time: '10:30–12:00', room: 'Room B-105', instructor: 'Rina Wulandari', enrolled: 24, scanned: 0, status: 'SCHEDULED', reportStatus: 'DRAFT' },
+        { id: 'SES03', batch: 'FA-REC-24-08', material: 'First Aid & Aviation Medicine', date: 'Mon, 30 Nov 2026', time: '13:00–15:00', room: 'Mock-up Cabin A330', instructor: 'Rina Wulandari', enrolled: 18, scanned: 0, status: 'SCHEDULED', reportStatus: 'DRAFT' },
+        { id: 'SES04', batch: 'FA-REC-24-05', material: 'First Aid & Aviation Medicine', date: 'Fri, 27 Nov 2026', time: '08:00–10:00', room: 'Room B-201', instructor: 'Rina Wulandari', enrolled: 20, scanned: 20, status: 'DONE', reportStatus: 'RETURNED' }
+      ],
+
+      records: [
+        { id: 'TR001', batch: 'FA-REC-24-07', material: 'Safety & Emergency Procedures', instructor: 'Rina Wulandari', trainee: 'Ayu Lestari', nip: '199801022021', rank: 'FA', unit: 'Base CGK', attendance: 'PRESENT', scanTime: '08:11', score: 88, result: 'PASS', flag: null, validation: 'PENDING', revision: null },
+        { id: 'TR002', batch: 'FA-REC-24-07', material: 'Safety & Emergency Procedures', instructor: 'Rina Wulandari', trainee: 'Bagus Hidayat', nip: '199705142020', rank: 'FA', unit: 'Base CGK', attendance: 'PRESENT', scanTime: '08:10', score: 91, result: 'PASS', flag: null, validation: 'PENDING', revision: null },
+        { id: 'TR003', batch: 'FA-REC-24-07', material: 'Safety & Emergency Procedures', instructor: 'Rina Wulandari', trainee: 'Citra Maharani', nip: '199912012022', rank: 'FA', unit: 'Base DPS', attendance: 'LATE', scanTime: '08:24', score: 79, result: 'PASS', flag: null, validation: 'PENDING', revision: null },
+        { id: 'TR004', batch: 'FA-REC-24-07', material: 'Safety & Emergency Procedures', instructor: 'Rina Wulandari', trainee: 'Dimas Pratama', nip: '199903112022', rank: 'FA', unit: 'Base CGK', attendance: 'NO_SHOW', scanTime: '—', score: null, result: 'NO_SHOW', flag: 'No attendance scan', validation: 'PENDING', revision: { id: 'REV01', field: 'attendance_status', oldVal: 'NO_SHOW', newVal: 'PRESENT', reason: 'Trainee attended physically; phone battery died during QR window.', evidence: 'attendance-sheet-30nov.pdf', status: 'PENDING', time: '10:20' } },
+        { id: 'TR005', batch: 'FA-REC-24-07', material: 'Safety & Emergency Procedures', instructor: 'Rina Wulandari', trainee: 'Eko Saputra', nip: '199808302021', rank: 'Purser', unit: 'Base DPS', attendance: 'PRESENT', scanTime: '08:09', score: 62, result: 'RE_EXAM', flag: 'Score below 75', validation: 'PENDING', revision: null },
+        { id: 'TR006', batch: 'FA-INI-24-03', material: 'Dangerous Goods Regulations', instructor: 'Hendra Kusuma', trainee: 'Nadia Putri', nip: '199904152021', rank: 'FA', unit: 'Base CGK', attendance: 'PRESENT', scanTime: '08:04', score: 94, result: 'PASS', flag: null, validation: 'VALIDATED', revision: null },
+        { id: 'TR007', batch: 'FA-REC-24-05', material: 'First Aid & Aviation Medicine', instructor: 'Rina Wulandari', trainee: 'Tari Wulan', nip: '199707082020', rank: 'SFA', unit: 'Base CGK', attendance: 'PRESENT', scanTime: '08:02', score: 84, result: 'PASS', flag: null, validation: 'VALIDATED', revision: null }
+      ],
+
+      aiFindings: [
+        { id: 'AIF01', batch: 'FA-REC-24-07', type: 'PROXY_ATTENDANCE', title: 'Proxy Attendance Suspected', confidence: 92, status: 'OPEN', reason: 'Two trainee accounts scanned from identical Device ID (Samsung A54 · DEV-7712) within 14 seconds.', evidence: 'DEV-7712 · 08:09:12 & 08:09:26 · Room B-201' },
+        { id: 'AIF02', batch: 'FA-REC-24-07', type: 'WRONG_SUBJECT_QR', title: 'QR from Wrong Material', confidence: 78, status: 'OPEN', reason: 'Scan token attempted against Aviation Security session scheduled for Tue, 1 Dec.', evidence: 'Token #AVSEC-01 · 08:15:12 · iPhone 15' },
+        { id: 'AIF03', batch: 'FA-INI-24-03', type: 'SCORE_WITHOUT_ATTENDANCE', title: 'Score Without Attendance', confidence: 85, status: 'REJECTED', reason: 'Exam score 78 submitted while attendance record remained ABSENT.', evidence: 'Exam #EX-09 · Submitted 10:12' }
+      ],
+
+      mandatoryCrew: [
+        { id: 'MC01', name: 'Lina Marlina', nip: '199602142019', rank: 'SFA', unit: 'Base DPS', done: 3, total: 5, status: 'INCOMPLETE', missing: [{ subject: 'Dangerous Goods Regulations', due: '12 Dec 2026', nearestClass: 'FA-REC-24-09 (4 Dec 2026)' }, { subject: 'Aviation Security', due: '18 Dec 2026', nearestClass: 'FA-REC-24-11 (8 Dec 2026)' }], reminded: false },
+        { id: 'MC02', name: 'Dimas Pratama', nip: '199903112022', rank: 'FA', unit: 'Base CGK', done: 3, total: 5, status: 'INCOMPLETE', missing: [{ subject: 'Safety & Emergency Procedures', due: '30 Nov 2026', nearestClass: 'FA-REC-24-09 (4 Dec 2026)' }, { subject: 'First Aid & Aviation Medicine', due: '04 Jan 2027', nearestClass: 'FA-REC-24-12 (10 Dec 2026)' }], reminded: false },
+        { id: 'MC03', name: 'Nadia Putri', nip: '199904152021', rank: 'FA', unit: 'Base CGK', done: 5, total: 5, status: 'COMPLETE', missing: [], reminded: false }
+      ],
+
+      facRisks: [
+        { id: 'FR01', name: 'Lina Marlina', rank: 'SFA', unit: 'Base DPS', score: 91, level: 'HIGH', expiry: '12 Dec 2026', forward: 'NOT_SENT', reasons: ['FAC expires in 12 days (below 30-day threshold)', '2 mandatory subjects still Incomplete', 'High flight schedule density in December'], recommended: ['FA-REC-24-09 · Dangerous Goods (4 Dec 2026 · 4 seats left)', 'FA-REC-24-11 · Aviation Security (8 Dec 2026 · 6 seats left)'] },
+        { id: 'FR02', name: 'Dimas Pratama', rank: 'FA', unit: 'Base CGK', score: 84, level: 'HIGH', expiry: '30 Dec 2026', forward: 'SENT', reasons: ['Recorded No-Show on SEP Recurrent (30 Nov)', 'FAC expires within 30 days'], recommended: ['FA-REC-24-09 · SEP Recurrent (4 Dec 2026 · 4 seats left)'] },
+        { id: 'FR03', name: 'Eko Saputra', rank: 'Purser', unit: 'Base DPS', score: 66, level: 'MEDIUM', expiry: '14 Jan 2027', forward: 'NOT_SENT', reasons: ['Re-Exam required for Safety & Emergency Procedures (Score 62)', 'Pending remedial completion'], recommended: ['FA-REC-24-10 · SEP Re-Exam (6 Dec 2026 · 10 seats left)'] },
+        { id: 'FR04', name: 'Tari Wulan', rank: 'SFA', unit: 'Base CGK', score: 18, level: 'LOW', expiry: '20 Jul 2027', forward: 'NOT_SENT', reasons: ['All 5 mandatory trainings Complete', 'No Re-Exam or No-Show history'], recommended: [] },
+        { id: 'FR05', name: 'Bima Arya', rank: 'FA', unit: 'Base CGK', score: null, level: 'NOT_AVAILABLE', expiry: '05 Mar 2027', forward: 'NOT_SENT', reasons: ['Insufficient historical training data for AI scoring (new joiner). Displaying due date only.'], recommended: [] }
+      ],
+
+      instructorReports: [
+        { id: 'RPT-2611-018', batch: 'FA-REC-24-07', material: 'Safety & Emergency Procedures', date: '30 Nov 2026', version: 'v1', submitted: 'Not yet', status: 'DRAFT', note: '' },
+        { id: 'RPT-2611-014', batch: 'FA-REC-24-06', material: 'Aviation Security', date: '27 Nov 2026', version: 'v1', submitted: '27 Nov · 15:10', status: 'APPROVED', note: '' },
+        { id: 'RPT-2611-011', batch: 'FA-REC-24-05', material: 'First Aid & Aviation Medicine', date: '26 Nov 2026', version: 'v1', submitted: '26 Nov · 13:52', status: 'RETURNED', note: 'Please re-check the score for 2 trainees marked Re-Exam. — Budi Santoso' }
+      ],
+
+      complianceReports: [
+        { id: 'CR-2610-02', title: 'Compliance Oct 2026', recipient: 'HO Training Record', period: '01–31 Oct 2026', signedAt: '02 Nov · 09:05', sentAt: '02 Nov · 09:10', status: 'REPORTED', proof: 'HO-TR-RCPT-2610-0082' },
+        { id: 'CR-2611-03', title: 'DG Audit Batch', recipient: 'HO Training Record', period: '01–15 Nov 2026', signedAt: '16 Nov · 09:12', sentAt: '—', status: 'SEND_FAILED', proof: '—' }
+      ],
+
+      notifications: [
+        { id: 'N1', type: 'VALIDATION', title: 'Report returned by Head Division', body: 'FA-REC-24-05 · "Re-check score for 2 trainees"', time: '1h ago', read: false },
+        { id: 'N2', type: 'AI_FINDING', title: 'AI found 2 possible anomalies', body: 'Proxy attendance suspected in FA-REC-24-07', time: '2h ago', read: false },
+        { id: 'N3', type: 'FAC_EXPIRY', title: '12 crew FAC expiring in 30 days', body: 'Open Compliance to review priority scheduling', time: '1d ago', read: false },
+        { id: 'N4', type: 'SYSTEM', title: 'Master Record Auto-Sync completed', body: 'sync_log: SUCCESS · 06:00 WIB', time: '1d ago', read: true }
+      ],
+
+      studyPlan: [
+        { id: 'SP1', topic: 'Cabin Depressurization & Oxygen System', tip: 'Review emergency oxygen drop thresholds (14,000 ft) and portable O2 bottle minimum pressure (1,500 psi).', status: 'IN_PROGRESS' },
+        { id: 'SP2', topic: 'Ditching & Slide-Raft Evacuation', tip: 'Practice 90-second evacuation commands and life raft boarding sequence for A330/B777.', status: 'NEW' },
+        { id: 'SP3', topic: 'Lithium Battery Fire Containment', tip: 'Study Halon extinguisher distance and thermal runaway cooling steps.', status: 'DONE' }
+      ],
+
+      requirementsMatrix: [
+        { material: 'Safety & Emergency Procedures', FA: true, SFA: true, PURSER: true, CHIEF_PURSER: true },
+        { material: 'Dangerous Goods Regulations', FA: true, SFA: true, PURSER: true, CHIEF_PURSER: true },
+        { material: 'Aviation Security', FA: true, SFA: true, PURSER: true, CHIEF_PURSER: true },
+        { material: 'First Aid & Aviation Medicine', FA: true, SFA: true, PURSER: true, CHIEF_PURSER: true },
+        { material: 'Crew Resource Management', FA: false, SFA: true, PURSER: true, CHIEF_PURSER: true }
+      ],
+
+      syncLogs: [
+        { id: 'SL004', source: 'Cabin Planning Assignment', status: 'SUCCESS', started: '30 Nov 2026 · 06:00', finished: '30 Nov 2026 · 06:01', items: '248 roster rows synced' },
+        { id: 'SL003', source: 'DTRS Online Exam Engine', status: 'SUCCESS', started: '30 Nov 2026 · 09:55', finished: '30 Nov 2026 · 09:55', items: '28 exam results merged' },
+        { id: 'SL002', source: 'Cabin Planning Assignment', status: 'PARTIAL', started: '29 Nov 2026 · 06:00', finished: '29 Nov 2026 · 06:02', items: '1 duplicate enrollment skipped' }
+      ],
+
+      auditLogs: [
+        { id: 'AL003', actor: 'Rina Wulandari', action: 'CREATE', entity: 'revision_request', entityId: 'REV01', time: '30 Nov 2026 · 10:20' },
+        { id: 'AL002', actor: 'Budi Santoso', action: 'UPDATE', entity: 'training_record', entityId: 'TR006', time: '30 Nov 2026 · 09:40' },
+        { id: 'AL001', actor: 'Rina Wulandari', action: 'LOGIN', entity: 'user_account', entityId: 'UA001', time: '30 Nov 2026 · 07:45' }
+      ],
+
+      examQuestions: [
+        { id: 'Q1', q: 'At what cabin altitude do passenger oxygen masks automatically deploy on Garuda Indonesia widebody aircraft?', options: ['10,000 feet', '14,000 feet', '18,000 feet', '22,000 feet'], correct: 1 },
+        { id: 'Q2', q: 'What is the maximum regulatory evacuation time standard for commercial passenger aircraft?', options: ['60 seconds', '90 seconds', '120 seconds', '180 seconds'], correct: 1 },
+        { id: 'Q3', q: 'Which fire extinguisher is primarily used for an in-cabin electrical or lithium battery fire initial knockdown?', options: ['Water Glycol', 'Halon 1211 / BCF', 'Dry Sand', 'CO2 Foam'], correct: 1 },
+        { id: 'Q4', q: 'How often must Flight Attendants complete Recurrent Training to maintain a valid DJPU FAC?', options: ['Every 6 months', 'Every 12 months', 'Every 24 months', 'Every 36 months'], correct: 1 }
+      ]
+    };
+
+    /* ==========================================================================
+       UTILITIES: TOAST, AUDIT LOG, CSV EXPORT, TIMER
+       ========================================================================== */
+    function showToast(msg, type = 'info') {
+      const stack = document.getElementById('toast-stack');
+      const el = document.createElement('div');
+      el.className = `toast ${type === 'error' ? 'toast-error' : type === 'success' ? 'toast-success' : ''}`;
+      el.innerHTML = `${type === 'error' ? ICONS.alert : ICONS.check}<span>${msg}</span>`;
+      stack.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 3200);
+    }
+
+    function addAudit(action, entity, entityId) {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      state.auditLogs.unshift({
+        id: 'AL' + String(state.auditLogs.length + 1).padStart(3, '0'),
+        actor: state.currentUser ? state.currentUser.name : 'System',
+        action, entity, entityId,
+        time: `Today · ${timeStr}`
+      });
+    }
+
+    function downloadCSV(filename, rows) {
+      const csvContent = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      addAudit('EXPORT', 'master_record', filename);
+      showToast(`Downloaded ${filename}`, 'success');
+    }
+
+    // Live QR countdown interval
+    setInterval(() => {
+      if (state.currentUser && state.currentUser.role === 'INSTRUCTOR' && state.instructorView === 'attendance' && state.instructorAttTab === 'qr' && !state.qrClosed && state.qrSecondsLeft > 0) {
+        state.qrSecondsLeft--;
+        const el = document.getElementById('qr-countdown-text');
+        if (el) el.textContent = formatTime(state.qrSecondsLeft);
+      }
+    }, 1000);
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function getStatusBadge(val) {
+      const map = {
+        PRESENT: ['badge-success', 'Present'],
+        LATE: ['badge-warning', 'Late'],
+        NO_SHOW: ['badge-error', 'No-Show'],
+        PASS: ['badge-success', 'Pass'],
+        RE_EXAM: ['badge-error', 'Re-Exam'],
+        COMPLETE: ['badge-success', 'Complete'],
+        INCOMPLETE: ['badge-error', 'Incomplete'],
+        PENDING: ['badge-warning', 'Pending'],
+        VALIDATED: ['badge-success', 'Validated'],
+        APPROVED: ['badge-success', 'Approved'],
+        SUBMITTED: ['badge-info', 'Submitted'],
+        RETURNED: ['badge-error', 'Returned'],
+        DRAFT: ['badge-neutral', 'Draft'],
+        ONGOING: ['badge-warning', 'Ongoing'],
+        SCHEDULED: ['badge-info', 'Scheduled'],
+        DONE: ['badge-success', 'Done'],
+        HIGH: ['badge-error', 'HIGH'],
+        MEDIUM: ['badge-warning', 'MEDIUM'],
+        LOW: ['badge-success', 'LOW'],
+        NOT_AVAILABLE: ['badge-neutral', 'NOT AVAILABLE'],
+        REPORTED: ['badge-success', 'REPORTED'],
+        SEND_FAILED: ['badge-error', 'SEND FAILED'],
+        OPEN: ['badge-error', 'OPEN'],
+        CONFIRMED: ['badge-success', 'CONFIRMED'],
+        REJECTED: ['badge-neutral', 'REJECTED'],
+        NEW: ['badge-neutral', 'New'],
+        IN_PROGRESS: ['badge-info', 'In Progress']
+      };
+      const [cls, label] = map[val] || ['badge-neutral', val];
+      return `<span class="badge ${cls}">${label}</span>`;
+    }
+
+    /* ==========================================================================
+       AUTH ACTIONS
+       ========================================================================== */
+    function loginAs(email) {
+      const clean = (email || '').trim().toLowerCase();
+      if (clean === 'andi.p@garuda-indonesia.com') {
+        state.loginError = { title: 'Account not registered (UC-01 Alt 2.2)', msg: 'Your Office 365 account is not assigned to any role in DTRS. Please contact IT Admin GITC.' };
+        render(); return;
+      }
+      if (clean === 'sari.m@garuda-indonesia.com') {
+        state.loginError = { title: 'Account inactive', msg: 'This account is INACTIVE (account_status). Please contact FA Training Head Division.' };
+        render(); return;
+      }
+      const user = DEMO_USERS[clean];
+      if (!user) {
+        state.loginError = { title: 'Incorrect email or password (UC-01 Alt 2.1)', msg: 'Office 365 could not verify your credentials. Use a registered @garuda-indonesia.com account or click a Quick Demo button below.' };
+        render(); return;
+      }
+      state.loginError = null;
+      state.currentUser = user;
+      state.notifOpen = false;
+      state.aiDrawerOpen = false;
+      state.aiMessages = [];
+      addAudit('LOGIN', 'user_account', user.nip);
+      showToast(`Signed in as ${user.name} (${user.role.replace('_', ' ')})`, 'success');
+      render();
+    }
+
+    function switchRole(roleKey) {
+      const map = {
+        INSTRUCTOR: 'rina.wulandari@garuda-indonesia.com',
+        HEAD_DIVISION: 'budi.santoso@garuda-indonesia.com',
+        TRAINEE: 'eko.saputra@garuda-indonesia.com'
+      };
+      loginAs(map[roleKey]);
+    }
+
+    function logout() {
+      state.currentUser = null;
+      state.loginEmail = '';
+      state.loginError = null;
+      state.notifOpen = false;
+      state.aiDrawerOpen = false;
+      showToast('Signed out of GITC DTRS');
+      render();
+    }
+
+    /* ==========================================================================
+       RENDER: LOGIN SCREEN
+       ========================================================================== */
+    function renderLogin() {
+      return `
+        <div class="login-screen">
+          <svg class="login-bg-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+            <path d="M-100,720 C320,560 720,860 1540,340 L1540,950 L-100,950 Z" fill="url(#wingGrad1)"/>
+            <path d="M-100,820 C420,640 860,920 1540,480 L1540,950 L-100,950 Z" fill="url(#wingGrad2)"/>
+            <defs>
+              <linearGradient id="wingGrad1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#009EDB" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#1FC4F4" stop-opacity="0.05"/>
+              </linearGradient>
+              <linearGradient id="wingGrad2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0066B3" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#02102B" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <div class="login-topbar">
+            <div class="brand">
+              <div class="brand-icon">${ICONS.plane}</div>
+              <div class="brand-text">
+                <strong>GITC</strong>
+                <span>Digital Training Record</span>
+              </div>
+            </div>
+            <span style="font-size:12.5px; color:var(--ga-dark-label);">Garuda Indonesia Training Center · v1.0</span>
+          </div>
+
+          <div class="login-hero">
+            <h1>Digital Training Record</h1>
+            <p class="subtitle">Garuda Indonesia Training Center · QR attendance, online exam & FAC compliance</p>
+
+            <div class="login-card">
+              <div class="login-tabs">
+                <button class="login-tab ${state.loginTab === 'signin' ? 'active' : ''}" onclick="state.loginTab='signin'; render()">Sign in</button>
+                <button class="login-tab ${state.loginTab === 'help' ? 'active' : ''}" onclick="state.loginTab='help'; render()">Help & access</button>
+              </div>
+
+              ${state.loginTab === 'signin' ? `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                  <span style="font-size:13.5px; font-weight:600;">Sign in with your Office 365 account</span>
+                  <span class="badge" style="background:rgba(31,196,244,0.16); color:#1FC4F4;">Single sign-on</span>
+                </div>
+
+                ${state.loginError ? `
+                  <div class="login-error-box">
+                    <div style="color:#F4424A; flex-shrink:0; margin-top:2px;">${ICONS.alert}</div>
+                    <div>
+                      <strong style="display:block; margin-bottom:2px; color:#fff;">${state.loginError.title}</strong>
+                      <span>${state.loginError.msg}</span>
+                    </div>
+                  </div>
+                ` : ''}
+
+                <input id="login-email-input" type="email" class="login-input" placeholder="name@garuda-indonesia.com" value="${state.loginEmail}" oninput="state.loginEmail=this.value" onkeydown="if(event.key==='Enter') loginAs(state.loginEmail)" />
+                <button class="btn btn-primary" style="width:100%; padding:12px;" onclick="loginAs(document.getElementById('login-email-input').value)">
+                  ${ICONS.microsoft} Sign in with Microsoft
+                </button>
+                <p style="font-size:11.5px; color:var(--ga-dark-muted); margin:14px 0 0; text-align:center;">
+                  Only registered & active @garuda-indonesia.com accounts can sign in. After sign-in you are redirected to your role dashboard.
+                </p>
+              ` : `
+                <div style="font-size:13.5px; color:var(--ga-dark-label); line-height:1.6;">
+                  <p style="margin-top:0;"><strong>New Instructor or FA Training Staff?</strong><br/>Your corporate Office 365 account is provisioned by IT Admin GITC and mapped to your role (UC-01).</p>
+                  <p style="margin-bottom:0;"><strong>Support Desk:</strong> it.gitc@garuda-indonesia.com · Ext. 4410</p>
+                </div>
+              `}
+            </div>
+
+            <div class="demo-login-panel">
+              <div class="demo-login-title">Quick Demo Login (1-Click Role Entry)</div>
+              <div class="demo-pills" style="margin-bottom:12px;">
+                <button class="btn btn-sm btn-primary" onclick="loginAs('rina.wulandari@garuda-indonesia.com')">Instructor (Rina)</button>
+                <button class="btn btn-sm btn-ai" onclick="loginAs('budi.santoso@garuda-indonesia.com')">Head Division (Budi)</button>
+                <button class="btn btn-sm btn-success" onclick="loginAs('eko.saputra@garuda-indonesia.com')">Trainee Mobile (Eko)</button>
+              </div>
+              <div class="demo-login-title" style="color:var(--ga-dark-muted); margin-top:8px;">Test UC-01 Error States</div>
+              <div class="demo-pills">
+                <button class="btn btn-xs btn-glass" onclick="state.loginEmail='andi.p@garuda-indonesia.com'; loginAs('andi.p@garuda-indonesia.com')">Unregistered Account</button>
+                <button class="btn btn-xs btn-glass" onclick="state.loginEmail='sari.m@garuda-indonesia.com'; loginAs('sari.m@garuda-indonesia.com')">Inactive Account</button>
+                <button class="btn btn-xs btn-glass" onclick="state.loginEmail='invalid@gmail.com'; loginAs('invalid@gmail.com')">Invalid Credentials</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       RENDER: SHARED TOPBAR
+       ========================================================================== */
+    function renderNavbar() {
+      const u = state.currentUser;
+      const unread = state.notifications.filter(n => !n.read).length;
+
+      let links = '';
+      if (u.role === 'INSTRUCTOR') {
+        const items = [
+          ['dashboard', 'Dashboard'],
+          ['schedule', 'Training Schedule'],
+          ['attendance', 'Attendance & Exam'],
+          ['records', 'Training Records'],
+          ['reports', 'Reports']
+        ];
+        links = items.map(([k, lbl]) => `<button class="nav-link ${state.instructorView === k ? 'active' : ''}" onclick="state.instructorView='${k}'; render()">${lbl}</button>`).join('');
+      } else if (u.role === 'HEAD_DIVISION') {
+        const items = [
+          ['dashboard', 'Dashboard'],
+          ['records', 'Training Records'],
+          ['compliance', 'Compliance'],
+          ['reports', 'Reports'],
+          ['master', 'Master']
+        ];
+        links = items.map(([k, lbl]) => `<button class="nav-link ${state.headView === k ? 'active' : ''}" onclick="state.headView='${k}'; render()">${lbl}</button>`).join('');
+      } else {
+        links = `<span style="color:var(--ga-dark-label); font-size:13px; font-weight:600;">Trainee Mobile App Preview (390×740)</span>`;
+      }
+
+      return `
+        <header class="navbar">
+          <div style="display:flex; align-items:center; gap:24px; min-width:0;">
+            <a class="brand" href="javascript:void(0)" onclick="if(state.currentUser.role==='INSTRUCTOR') state.instructorView='dashboard'; else if(state.currentUser.role==='HEAD_DIVISION') state.headView='dashboard'; else state.traineeView='home'; render();">
+              <div class="brand-icon">${ICONS.plane}</div>
+              <div class="brand-text">
+                <strong>GITC</strong>
+                <span>Digital Training Record</span>
+              </div>
+            </a>
+            <nav class="nav-links">${links}</nav>
+          </div>
+
+          <div class="nav-actions">
+            <div class="role-switcher" title="Switch role while keeping live data">
+              <button class="role-pill ${u.role === 'INSTRUCTOR' ? 'active' : ''}" onclick="switchRole('INSTRUCTOR')">Instructor</button>
+              <button class="role-pill ${u.role === 'HEAD_DIVISION' ? 'active' : ''}" onclick="switchRole('HEAD_DIVISION')">Head Div</button>
+              <button class="role-pill ${u.role === 'TRAINEE' ? 'active' : ''}" onclick="switchRole('TRAINEE')">Trainee</button>
+            </div>
+
+            ${u.role === 'INSTRUCTOR' ? `
+              <button class="btn btn-xs btn-glass" onclick="state.instructorMode = state.instructorMode === 'web' ? 'tablet' : 'web'; render();" title="Toggle Web / Tablet Classroom Layout">
+                ${ICONS.tablet} ${state.instructorMode === 'web' ? 'Tablet View' : 'Web View'}
+              </button>
+            ` : ''}
+
+            ${u.role !== 'TRAINEE' ? `
+              <button class="btn btn-xs btn-ai" onclick="state.aiDrawerOpen = true; state.notifOpen = false; render();">
+                ${ICONS.sparkle} AI Assistant
+              </button>
+            ` : ''}
+
+            <button class="icon-btn" onclick="state.notifOpen = !state.notifOpen; render();" title="Notifications">
+              ${ICONS.bell}
+              ${unread > 0 ? `<span class="notif-badge">${unread}</span>` : ''}
+            </button>
+
+            <button class="avatar-btn" onclick="if(state.currentUser.role==='INSTRUCTOR') state.instructorView='profile'; else if(state.currentUser.role==='HEAD_DIVISION') state.headView='profile'; else state.traineeView='profile'; render();">
+              <div class="avatar-circle">${u.initials}</div>
+              <span style="font-size:12.5px; font-weight:600;">${u.shortName}</span>
+            </button>
+          </div>
+        </header>
+      `;
+    }
+
+    /* ==========================================================================
+       ROLE 1: INSTRUCTOR VIEWS (WEB & TABLET)
+       ========================================================================== */
+    function renderInstructor() {
+      const v = state.instructorView;
+      const isTablet = state.instructorMode === 'tablet';
+      let header = '';
+      let body = '';
+
+      if (v === 'dashboard') {
+        const unsubmitted = state.instructorReports.filter(r => r.status === 'DRAFT').length;
+        const returned = state.instructorReports.filter(r => r.status === 'RETURNED');
+        const openAnomalies = state.aiFindings.filter(a => a.status === 'OPEN').length;
+
+        header = `
+          <div class="header-band">
+            <div class="header-inner">
+              <div>
+                <div class="header-kicker">Dashboard · Monday, 30 Nov 2026</div>
+                <h1 class="header-title">Good morning, Rina</h1>
+                <p class="header-sub">You have 3 sessions today and ${unsubmitted} report waiting to be submitted.</p>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button class="btn btn-glass" onclick="state.instructorView='schedule'; render()">View schedule</button>
+                <button class="btn btn-primary" onclick="state.instructorView='attendance'; state.instructorAttTab='qr'; render()">${ICONS.qr} Show QR</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        body = `
+          <div class="kpi-grid-3">
+            <div class="kpi-card">
+              <div><div class="kpi-value">3</div><div class="kpi-label">Sessions today</div></div>
+              <span class="badge badge-info">2 upcoming</span>
+            </div>
+            <div class="kpi-card">
+              <div><div class="kpi-value">94%</div><div class="kpi-label">Attendance this week</div></div>
+              <span class="badge badge-success">+3%</span>
+            </div>
+            <div class="kpi-card">
+              <div><div class="kpi-value">${unsubmitted}</div><div class="kpi-label">Reports not submitted</div></div>
+              <span class="badge badge-warning">Due today</span>
+            </div>
+          </div>
+
+          <div class="grid-main-side">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <div>
+                  <h3 style="margin:0; font-size:17px;">Today's sessions</h3>
+                  <p style="margin:2px 0 0; font-size:13px; color:var(--ga-neutral-500);">Pick a session to show QR, monitor attendance, or create a report</p>
+                </div>
+                <button class="btn btn-xs btn-secondary" onclick="state.instructorView='schedule'; render()">See all</button>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                ${state.sessions.slice(0, 3).map(s => `
+                  <div style="border:1px solid ${s.status === 'ONGOING' ? '#0066B3' : 'var(--ga-surface-border)'}; background:${s.status === 'ONGOING' ? '#F8FBFF' : '#fff'}; border-radius:16px; padding:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+                    <div style="display:flex; gap:16px; align-items:center;">
+                      <div style="text-align:center; min-width:56px;">
+                        <strong style="font-size:15px; color:var(--ga-brand-navy); display:block;">${s.time.split('–')[0]}</strong>
+                        <span style="font-size:11.5px; color:var(--ga-neutral-500);">${s.time.split('–')[1]}</span>
+                      </div>
+                      <div>
+                        <div style="display:flex; gap:8px; align-items:center; margin-bottom:4px;">
+                          <span class="badge badge-navy">${s.batch}</span>
+                          ${getStatusBadge(s.status)}
+                        </div>
+                        <strong style="font-size:15px; display:block;">${s.material}</strong>
+                        <span style="font-size:12.5px; color:var(--ga-neutral-500);">${s.room} · ${s.enrolled} trainees</span>
+                      </div>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                      <button class="btn btn-sm btn-primary" onclick="state.selectedSessionId='${s.id}'; state.instructorView='attendance'; state.instructorAttTab='qr'; render()">Show QR</button>
+                      <button class="btn btn-sm btn-secondary" onclick="state.selectedSessionId='${s.id}'; state.instructorView='attendance'; state.instructorAttTab='monitor'; render()">Monitor</button>
+                      <button class="btn btn-sm btn-secondary" onclick="state.selectedSessionId='${s.id}'; state.instructorView='records'; render()">Report</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="card card-sm" style="background:linear-gradient(135deg, #F3F0FF 0%, #EAF3FC 100%); border-color:#D6D0F7;">
+                <div style="display:flex; align-items:center; gap:6px; color:#5B21B6; font-size:12px; font-weight:700; margin-bottom:6px;">
+                  ${ICONS.sparkle} AI INSIGHT
+                </div>
+                <strong style="font-size:15px; display:block; margin-bottom:4px;">${openAnomalies} possible anomalies in FA-REC-24-07</strong>
+                <p style="font-size:13px; color:var(--ga-neutral-600); margin:0 0 12px;">One trainee scanned from the same device as another trainee (possible proxy attendance).</p>
+                <button class="btn btn-sm btn-ai" onclick="state.instructorView='attendance'; state.instructorAttTab='monitor'; state.drawer={type:'ai_findings'}; render()">Open AI Findings</button>
+              </div>
+
+              ${returned.length ? `
+                <div class="card card-sm" style="border-color:#F9C6C9;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <strong style="font-size:14.5px;">Returned report</strong>
+                    <span class="badge badge-error">${returned.length}</span>
+                  </div>
+                  <div style="background:var(--ga-error-050); border-radius:12px; padding:12px; margin-bottom:10px;">
+                    <span class="badge badge-error" style="margin-bottom:6px;">RETURNED</span>
+                    <strong style="display:block; font-size:13.5px;">${returned[0].batch} · ${returned[0].material}</strong>
+                    <p style="font-size:12.5px; color:var(--ga-neutral-600); margin:4px 0 0;">"${returned[0].note}"</p>
+                  </div>
+                  <button class="btn btn-sm btn-danger" onclick="state.instructorView='reports'; render()">Fix report</button>
+                </div>
+              ` : ''}
+
+              <div class="card card-sm">
+                <strong style="font-size:14.5px; display:block; margin-bottom:10px;">Pending reports</strong>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:var(--ga-page-tint); border-radius:12px;">
+                  <div>
+                    <strong style="font-size:13px; display:block;">FA-REC-24-07</strong>
+                    <span style="font-size:12px; color:var(--ga-neutral-500);">Safety & Emergency Procedures</span>
+                  </div>
+                  <button class="btn btn-xs btn-primary" onclick="state.instructorView='records'; render()">Sign</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (v === 'schedule') {
+        const filtered = state.sessions.filter(s =>
+          (state.scheduleFilterClass === 'ALL' || s.batch === state.scheduleFilterClass) &&
+          (state.scheduleFilterStatus === 'ALL' || s.status === state.scheduleFilterStatus)
+        );
+        const sel = state.sessions.find(s => s.id === state.selectedSessionId) || state.sessions[0];
+        const roster = state.records.filter(r => r.batch === sel.batch);
+
+        header = `
+          <div class="header-band">
+            <div class="header-inner">
+              <div>
+                <div class="header-kicker">Training Schedule · UC-02 Smart Filtering</div>
+                <h1 class="header-title">Training Schedule</h1>
+                <p class="header-sub">Zero-sorting process synced from Cabin Planning Assignment.</p>
+              </div>
+              <div class="subtabs" style="margin:0; background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.2);">
+                <button class="subtab ${state.instructorScheduleTab === 'list' ? 'active' : ''}" style="${state.instructorScheduleTab !== 'list' ? 'color:#fff' : ''}" onclick="state.instructorScheduleTab='list'; render()">List</button>
+                <button class="subtab ${state.instructorScheduleTab === 'calendar' ? 'active' : ''}" style="${state.instructorScheduleTab !== 'calendar' ? 'color:#fff' : ''}" onclick="state.instructorScheduleTab='calendar'; render()">Calendar</button>
+                <button class="subtab ${state.instructorScheduleTab === 'roster' ? 'active' : ''}" style="${state.instructorScheduleTab !== 'roster' ? 'color:#fff' : ''}" onclick="state.instructorScheduleTab='roster'; render()">Session Roster</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        body = `
+          <div class="card card-sm" style="margin-bottom:20px;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; align-items:end;">
+              <div>
+                <label class="label">Class Batch</label>
+                <select class="select" onchange="state.scheduleFilterClass=this.value; render()">
+                  <option value="ALL" ${state.scheduleFilterClass === 'ALL' ? 'selected' : ''}>All Classes</option>
+                  <option value="FA-REC-24-07" ${state.scheduleFilterClass === 'FA-REC-24-07' ? 'selected' : ''}>FA-REC-24-07</option>
+                  <option value="FA-INI-24-03" ${state.scheduleFilterClass === 'FA-INI-24-03' ? 'selected' : ''}>FA-INI-24-03</option>
+                  <option value="FA-REC-24-08" ${state.scheduleFilterClass === 'FA-REC-24-08' ? 'selected' : ''}>FA-REC-24-08</option>
+                </select>
+              </div>
+              <div>
+                <label class="label">Status</label>
+                <select class="select" onchange="state.scheduleFilterStatus=this.value; render()">
+                  <option value="ALL" ${state.scheduleFilterStatus === 'ALL' ? 'selected' : ''}>All Status</option>
+                  <option value="ONGOING" ${state.scheduleFilterStatus === 'ONGOING' ? 'selected' : ''}>Ongoing</option>
+                  <option value="SCHEDULED" ${state.scheduleFilterStatus === 'SCHEDULED' ? 'selected' : ''}>Scheduled</option>
+                  <option value="DONE" ${state.scheduleFilterStatus === 'DONE' ? 'selected' : ''}>Done</option>
+                </select>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-secondary" onclick="state.scheduleFilterClass='ALL'; state.scheduleFilterStatus='ALL'; render()">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          ${state.instructorScheduleTab === 'list' ? `
+            <div class="grid-main-side">
+              <div class="card">
+                <h3 style="margin:0 0 14px; font-size:16px;">${filtered.length} sessions matched</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Date & Time</th><th>Class</th><th>Material</th><th>Room</th><th>Status</th></tr></thead>
+                    <tbody>
+                      ${filtered.map(s => `
+                        <tr style="cursor:pointer; ${s.id === state.selectedSessionId ? 'background:#EAF3FC;' : ''}" onclick="state.selectedSessionId='${s.id}'; render()">
+                          <td><strong>${s.date}</strong><br/><span style="font-size:12px; color:var(--ga-neutral-500);">${s.time}</span></td>
+                          <td><span class="badge badge-navy">${s.batch}</span></td>
+                          <td><strong>${s.material}</strong></td>
+                          <td>${s.room}</td>
+                          <td>${getStatusBadge(s.status)}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <span class="badge badge-navy">${sel.batch}</span>
+                  ${getStatusBadge(sel.status)}
+                </div>
+                <h3 style="margin:0 0 8px; font-size:18px;">${sel.material}</h3>
+                <p style="font-size:13.5px; color:var(--ga-neutral-600); margin:0 0 16px;">
+                  ${sel.date} · ${sel.time}<br/>${sel.room} · ${sel.enrolled} trainees enrolled
+                </p>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <button class="btn btn-primary" onclick="state.instructorScheduleTab='roster'; render()">View Smart Filtered Roster</button>
+                  <button class="btn btn-secondary" onclick="state.instructorView='attendance'; state.instructorAttTab='qr'; render()">Show QR Attendance</button>
+                  <button class="btn btn-secondary" onclick="state.instructorView='attendance'; state.instructorAttTab='monitor'; render()">Monitor Attendance & Exam</button>
+                </div>
+              </div>
+            </div>
+          ` : state.instructorScheduleTab === 'calendar' ? `
+            <div class="card">
+              <h3 style="margin:0 0 14px;">December 2026 — Teaching Calendar</h3>
+              <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:8px;">
+                ${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<div style="font-size:12px; font-weight:700; color:var(--ga-neutral-500); padding:4px;">${d}</div>`).join('')}
+                ${Array.from({ length: 14 }, (_, i) => {
+                  const day = i === 0 ? 30 : i;
+                  const ev = i === 0 ? '08:00 SEP · REC-24-07' : i === 1 ? '08:00 AVSEC · REC-24-07' : i === 2 ? '08:00 CRM · INI-24-03' : i === 7 ? '08:00 SEP Exam' : '';
+                  return `<div style="min-height:82px; border:1px solid var(--ga-surface-border); border-radius:12px; padding:8px; background:${i === 0 ? '#EAF3FC' : '#fff'};">
+                    <strong style="font-size:12px;">${day} ${i === 0 ? 'Nov' : 'Dec'}</strong>
+                    ${ev ? `<div style="margin-top:6px; font-size:11px; font-weight:600; background:var(--ga-primary-600); color:#fff; padding:4px 6px; border-radius:6px;">${ev}</div>` : ''}
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+          ` : `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+                <div>
+                  <h3 style="margin:0; font-size:17px;">Participant Roster — ${sel.batch} · ${sel.material}</h3>
+                  <span style="font-size:12.5px; color:var(--ga-neutral-500);">Synced from Cabin Planning Assignment · 06:00 today</span>
+                </div>
+                <button class="btn btn-sm btn-primary" onclick="state.instructorView='attendance'; state.instructorAttTab='qr'; render()">Show QR Attendance</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Trainee</th><th>Rank</th><th>Unit (Base)</th><th>Attendance</th><th>Exam Result</th></tr></thead>
+                  <tbody>
+                    ${(roster.length ? roster : state.records.slice(0, 5)).map(r => `
+                      <tr class="${r.flag ? 'row-flagged' : ''}">
+                        <td><strong>${r.trainee}</strong><br/><span style="font-size:12px; color:var(--ga-neutral-500);">NIP ${r.nip}</span></td>
+                        <td>${r.rank}</td>
+                        <td>${r.unit}</td>
+                        <td>${getStatusBadge(r.attendance)}</td>
+                        <td>${getStatusBadge(r.result)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `}
+        `;
+      } else if (v === 'attendance') {
+        const classRecords = state.records.filter(r => r.batch === 'FA-REC-24-07');
+        const filteredMon = classRecords.filter(r =>
+          (!state.monitorFilterFlagged || r.flag) &&
+          (r.trainee.toLowerCase().includes(state.monitorSearch.toLowerCase()) || r.nip.includes(state.monitorSearch))
+        );
+
+        header = `
+          <div class="header-band">
+            <div class="header-inner">
+              <div>
+                <div class="header-kicker">Attendance & Exam · FA-REC-24-07</div>
+                <h1 class="header-title">Safety & Emergency Procedures</h1>
+                <p class="header-sub">Mon, 30 Nov 2026 · 08:00–10:00 · Room B-201 · ${isTablet ? 'Tablet Classroom Mode' : 'Web View'}</p>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button class="btn btn-glass" onclick="state.drawer={type:'ai_findings'}; render()">${ICONS.sparkle} AI Findings (${state.aiFindings.filter(a => a.status === 'OPEN').length})</button>
+                <button class="btn btn-primary" onclick="state.instructorView='records'; render()">Report & Signature</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        body = `
+          <div class="subtabs">
+            <button class="subtab ${state.instructorAttTab === 'qr' ? 'active' : ''}" onclick="state.instructorAttTab='qr'; render()">Show QR (UC-03)</button>
+            <button class="subtab ${state.instructorAttTab === 'monitor' ? 'active' : ''}" onclick="state.instructorAttTab='monitor'; render()">Monitor Attendance & Exam (UC-04)</button>
+            <button class="subtab ${state.instructorAttTab === 'remedial' ? 'active' : ''}" onclick="state.instructorAttTab='remedial'; render()">Remedial Progress (UC-17)</button>
+          </div>
+
+          ${state.instructorAttTab === 'qr' ? `
+            <div class="grid-main-side">
+              <div class="card" style="background:linear-gradient(135deg, #002561 0%, #02102B 100%); color:#fff; text-align:center; padding:32px;">
+                <span class="badge" style="background:rgba(31,196,244,0.18); color:#1FC4F4; margin-bottom:10px;">FA-REC-24-07 · Session 3 of 6</span>
+                <h2 style="margin:0 0 6px;">Safety & Emergency Procedures</h2>
+                <p style="margin:0 0 22px; color:var(--ga-dark-label); font-size:13.5px;">Scan with GITC Trainee App · Token: ${state.qrToken}</p>
+
+                <div style="background:#fff; width:230px; height:230px; margin:0 auto 20px; border-radius:20px; padding:18px; display:flex; align-items:center; justify-content:center; position:relative;">
+                  ${renderCrispQR()}
+                  ${state.qrClosed ? `<div style="position:absolute; inset:0; background:rgba(255,255,255,0.92); border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--ga-error-500); font-weight:700;">Attendance Closed</div>` : ''}
+                </div>
+
+                <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                  <span class="badge" style="background:rgba(255,255,255,0.14); color:#fff; padding:8px 16px; font-size:13px;">
+                    Expires in <strong id="qr-countdown-text" style="color:#1FC4F4; margin-left:4px;">${formatTime(state.qrSecondsLeft)}</strong>
+                  </span>
+                  <button class="btn btn-sm btn-glass" onclick="state.qrSecondsLeft=300; state.qrClosed=false; state.qrToken='GITC-SEP-2407-'+Math.random().toString(36).substring(2,8).toUpperCase(); showToast('New dynamic QR generated','success'); render()">Regenerate QR</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                  <h3 style="margin:0; font-size:16px;">Live Attendance</h3>
+                  <span class="badge badge-success"><span class="dot dot-success"></span> Real-time</span>
+                </div>
+                <div style="font-size:34px; font-weight:800; color:var(--ga-brand-navy); margin-bottom:6px;">
+                  ${state.sessions[0].scanned} <span style="font-size:16px; color:var(--ga-neutral-500); font-weight:600;">/ 30 scanned</span>
+                </div>
+                <div style="height:8px; background:#E2EAF1; border-radius:99px; overflow:hidden; margin-bottom:18px;">
+                  <div style="height:100%; width:${Math.min(100, (state.sessions[0].scanned / 30) * 100)}%; background:var(--ga-secondary);"></div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:18px;">
+                  ${classRecords.slice(0, 4).map(r => `
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:var(--ga-page-tint); border-radius:10px; font-size:13px;">
+                      <strong>${r.trainee}</strong>
+                      <span style="color:var(--ga-neutral-500);">${r.scanTime} ${getStatusBadge(r.attendance)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <button class="btn btn-secondary" ${state.qrClosed ? 'disabled' : ''} onclick="simulateTraineeScan()">+ Simulate Trainee Scan</button>
+                  <button class="btn btn-danger" ${state.qrClosed ? 'disabled' : ''} onclick="state.modal={type:'close_attendance'}; render()">Close Attendance</button>
+                </div>
+              </div>
+            </div>
+          ` : state.instructorAttTab === 'monitor' ? `
+            <div class="card card-sm" style="margin-bottom:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <strong>SEP Final Exam</strong>
+                  <span class="badge ${state.examOpen ? 'badge-success' : 'badge-neutral'}">${state.examOpen ? 'OPEN' : 'CLOSED'}</span>
+                </div>
+                <span style="font-size:12.5px; color:var(--ga-neutral-500);">60 min · Passing score 75 · Direct-to-Database Result Generation</span>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button class="btn btn-sm btn-primary" onclick="state.modal={type:'open_exam'}; render()">Configure / Open Exam</button>
+                <button class="btn btn-sm btn-secondary" onclick="state.examOpen=!state.examOpen; showToast(state.examOpen?'Exam opened':'Exam closed'); render()">${state.examOpen ? 'Close Exam' : 'Re-open Exam'}</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <button class="btn btn-xs ${!state.monitorFilterFlagged ? 'btn-primary' : 'btn-secondary'}" onclick="state.monitorFilterFlagged=false; render()">All (${classRecords.length})</button>
+                  <button class="btn btn-xs ${state.monitorFilterFlagged ? 'btn-danger' : 'btn-secondary'}" onclick="state.monitorFilterFlagged=true; render()">Flagged Only (${classRecords.filter(r => r.flag).length})</button>
+                </div>
+                <input class="input" style="max-width:260px;" placeholder="Search trainee name or NIP..." value="${state.monitorSearch}" oninput="state.monitorSearch=this.value; render()" />
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Trainee</th><th>Attendance</th><th>Score</th><th>Result</th><th>Flag / Reason</th><th>Action</th></tr></thead>
+                  <tbody>
+                    ${filteredMon.map(r => `
+                      <tr class="${r.flag ? 'row-flagged' : ''}">
+                        <td><strong>${r.trainee}</strong><br/><span style="font-size:12px; color:var(--ga-neutral-500);">NIP ${r.nip} · ${r.rank}</span></td>
+                        <td>${getStatusBadge(r.attendance)}</td>
+                        <td><strong style="color:${r.score !== null && r.score < 75 ? 'var(--ga-error-500)' : 'inherit'};">${r.score ?? '—'}</strong></td>
+                        <td>${getStatusBadge(r.result)}</td>
+                        <td style="font-size:12.5px; color:${r.flag ? 'var(--ga-error-500)' : 'var(--ga-neutral-500)'};">${r.flag || '—'}${r.revision ? `<br/><span class="badge badge-warning">Revision ${r.revision.status}</span>` : ''}</td>
+                        <td>
+                          <button class="btn btn-xs btn-secondary" onclick="state.modal={type:'request_revision', payload:'${r.id}'}; render()">Request Revision</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : `
+            <div class="card">
+              <h3 style="margin:0 0 6px; font-size:17px;">AI Remedial Learning Progress — Eko Saputra (Re-Exam)</h3>
+              <p style="margin:0 0 18px; font-size:13.5px; color:var(--ga-neutral-500);">Live progress synced from Trainee Mobile App (UC-17). Update statuses as Trainee to see live changes here.</p>
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                ${state.studyPlan.map(sp => `
+                  <div style="border:1px solid var(--ga-surface-border); border-radius:14px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                    <div>
+                      <strong style="font-size:14.5px; display:block;">${sp.topic}</strong>
+                      <span style="font-size:13px; color:var(--ga-neutral-600);">${sp.tip}</span>
+                    </div>
+                    ${getStatusBadge(sp.status)}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `}
+        `;
+      } else if (v === 'records') {
+        const classRecords = state.records.filter(r => r.batch === 'FA-REC-24-07');
+        const rep = state.instructorReports.find(r => r.batch === 'FA-REC-24-07');
+        const submitted = rep && rep.status === 'SUBMITTED';
+
+        header = `
+          <div class="header-band">
+            <div class="header-inner">
+              <div>
+                <div class="header-kicker">Training Records · UC-05 Direct-to-Database Result Generation</div>
+                <h1 class="header-title">Report & Digital Signature</h1>
+                <p class="header-sub">Read-only digital report generated directly from database — zero copy-paste to Word.</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        body = submitted ? `
+          <div class="card" style="max-width:560px; margin:0 auto; text-align:center; padding:40px 28px;">
+            <div style="width:56px; height:56px; border-radius:50%; background:var(--ga-success-050); color:var(--ga-success-600); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">${ICONS.check}</div>
+            <h2 style="margin:0 0 8px;">Report Submitted & Auto-Synced</h2>
+            <p style="color:var(--ga-neutral-600); font-size:14px; margin:0 0 20px;">FA-REC-24-07 · Safety & Emergency Procedures has been digitally signed, archived (v1), and auto-merged to FA Training Head Division's Master Database.</p>
+            <div style="display:flex; justify-content:center; gap:10px;">
+              <button class="btn btn-secondary" onclick="state.instructorView='reports'; render()">View Report History</button>
+              <button class="btn btn-primary" onclick="switchRole('HEAD_DIVISION')">Verify as Head Division</button>
+            </div>
+          </div>
+        ` : `
+          <div class="grid-main-side">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <div>
+                  <span class="badge badge-info">READ-ONLY PREVIEW</span>
+                  <h3 style="margin:6px 0 0; font-size:18px;">FA-REC-24-07 · Safety & Emergency Procedures</h3>
+                </div>
+                <span style="font-size:12.5px; color:var(--ga-neutral-500);">Instructor: Rina Wulandari</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Trainee</th><th>NIP</th><th>Rank</th><th>Attendance</th><th>Score</th><th>Remark</th></tr></thead>
+                  <tbody>
+                    ${classRecords.map(r => `
+                      <tr class="${r.flag ? 'row-flagged' : ''}">
+                        <td><strong>${r.trainee}</strong></td>
+                        <td>${r.nip}</td>
+                        <td>${r.rank}</td>
+                        <td>${getStatusBadge(r.attendance)}</td>
+                        <td><strong>${r.score ?? '—'}</strong></td>
+                        <td>${getStatusBadge(r.result)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="card card-sm">
+                <h4 style="margin:0 0 10px;">Completeness Check</h4>
+                <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
+                  <div style="color:var(--ga-success-600);">${ICONS.check} Attendance records synced</div>
+                  <div style="color:var(--ga-success-600);">${ICONS.check} Exam scores auto-calculated</div>
+                  <div style="color:var(--ga-success-600);">${ICONS.check} Digital signature registered</div>
+                </div>
+              </div>
+
+              <div class="card card-sm">
+                <h4 style="margin:0 0 10px;">Digital Signature & Submit</h4>
+                <div style="border:1px solid var(--ga-surface-border); border-radius:12px; padding:14px; text-align:center; background:#FAFBFD; margin-bottom:12px;">
+                  ${state.signatureDataUrl ? `<img src="${state.signatureDataUrl}" style="max-height:70px; max-width:100%;" alt="Signature"/>` : `<svg width="160" height="50" viewBox="0 0 160 50"><path d="M12,35 C30,10 45,42 65,20 C80,5 95,40 115,24 C128,15 138,30 150,22" fill="none" stroke="#002561" stroke-width="2.5" stroke-linecap="round"/></svg>`}
+                  <div style="font-size:11.5px; color:var(--ga-neutral-500); margin-top:4px;">Rina Wulandari · Verified O365 Signature</div>
+                </div>
+                <button class="btn btn-primary" style="width:100%;" onclick="submitInstructorReport()">Sign & Submit Report</button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (v === 'reports') {
+        const list = state.instructorReports.filter(r => state.reportHistoryFilter === 'ALL' || r.status === state.reportHistoryFilter);
+        header = `
+          <div class="header-band">
+            <div class="header-inner">
+              <div>
+                <div class="header-kicker">Reports History</div>
+                <h1 class="header-title">Submitted Training Reports</h1>
+                <p class="header-sub">Track report versions, approval status, and Head Division return notes.</p>
+              </div>
+            </div>
+          </div>
+        `;
+        body = `
+          <div class="subtabs">
+            ${['ALL', 'SUBMITTED', 'APPROVED', 'RETURNED', 'DRAFT'].map(st => `<button class="subtab ${state.reportHistoryFilter === st ? 'active' : ''}" onclick="state.reportHistoryFilter='${st}'; render()">${st}</button>`).join('')}
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Report ID</th><th>Class</th><th>Material</th><th>Version</th><th>Submitted</th><th>Status</th><th>Notes</th></tr></thead>
+                <tbody>
+                  ${list.map(r => `
+                    <tr class="${r.status === 'RETURNED' ? 'row-flagged' : ''}">
+                      <td><strong>${r.id}</strong></td>
+                      <td><span class="badge badge-navy">${r.batch}</span></td>
+                      <td>${r.material}</td>
+                      <td>${r.version}</td>
+                      <td>${r.submitted}</td>
+                      <td>${getStatusBadge(r.status)}</td>
+                      <td style="font-size:12.5px; color:var(--ga-neutral-600);">${r.note || '—'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (v === 'profile') {
+        return renderProfilePage();
+      }
+
+      return `${header}<main class="main-container ${isTablet ? 'tablet-frame' : ''}">${body}</main>`;
+    }
+
+    function renderCrispQR() {
+      return `<svg width="190" height="190" viewBox="0 0 25 25" shape-rendering="crispEdges">
+        <rect width="25" height="25" fill="#fff"/>
+        <path fill="#002561" d="M1,1h7v7h-7z M2,2v5h5v-5z M3,3h3v3h-3z M17,1h7v7h-7z M18,2v5h5v-5z M19,3h3v3h-3z M1,17h7v7h-7z M2,18v5h5v-5z M3,19h3v3h-3z M10,2h2v2h-2z M13,2h2v4h-2z M10,6h2v3h-2z M13,7h3v2h-3z M2,10h3v2h-3z M6,10h4v2h-4z M11,10h3v3h-3z M16,10h3v2h-3z M21,10h3v3h-3z M3,13h2v3h-2z M7,13h3v2h-3z M14,13h2v3h-2z M18,13h3v2h-3z M10,16h3v2h-3z M15,17h2v3h-2z M19,17h5v2h-5z M10,19h4v2h-4z M17,20h2v4h-2z M21,20h3v4h-3z M10,22h5v2h-5z"/>
+      </svg>`;
+    }
+
+    function simulateTraineeScan() {
+      if (state.sessions[0].scanned < 30) {
+        state.sessions[0].scanned++;
+        addAudit('CREATE', 'attendance', 'SCAN_SIM');
+        showToast(`New trainee scan recorded (${state.sessions[0].scanned}/30)`, 'success');
+        render();
+      } else {
+        showToast('All 30 trainees have already scanned!');
+      }
+    }
+
+    function submitInstructorReport() {
+      const rep = state.instructorReports.find(r => r.batch === 'FA-REC-24-07');
+      if (rep) { rep.status = 'SUBMITTED'; rep.submitted = 'Just now'; }
+      state.notifications.unshift({
+        id: 'N' + Date.now(), type: 'VALIDATION',
+        title: 'New report submitted: FA-REC-24-07',
+        body: 'Rina Wulandari signed & auto-synced Safety & Emergency Procedures.',
+        time: 'Just now', read: false
+      });
+      addAudit('CREATE', 'training_report', 'RPT-2611-018');
+      showToast('Report signed & auto-synced to Master Database!', 'success');
+      render();
+    }
+
+    /* ==========================================================================
+       ROLE 2: FA TRAINING HEAD DIVISION (WEB)
+       ========================================================================== */
+    function renderHeadDivision() {
+      const v = state.headView;
+      let header = '';
+      let body = '';
+
+      if (v === 'dashboard') {
+        const pendingVal = state.records.filter(r => r.validation === 'PENDING').length;
+        const openAI = state.aiFindings.filter(a => a.status === 'OPEN').length;
+        const highRisk = state.facRisks.filter(f => f.level === 'HIGH').length;
+
+        header = `
+          <div class="header-band">
+            <div class="header-inner">
+              <div>
+                <div class="header-kicker">FA Training Head Division · Monday, 30 Nov 2026</div>
+                <h1 class="header-title">Welcome, Budi</h1>
+                <p class="header-sub">${pendingVal} records await validation and ${highRisk} crew are at high FAC risk.</p>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button class="btn btn-glass" onclick="state.headView='compliance'; render()">Open Compliance</button>
+                <button class="btn btn-primary" onclick="state.headView='records'; state.headRecordsTab='validation'; render()">Open Validation</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const trend = [
+          ['Jun', 86], ['Jul', 88], ['Aug', 87], ['Sep', 90], ['Oct', 91], ['Nov', 92.4]
+        ];
+
+        body = `
+          <div class="kpi-grid-4">
+            <div class="kpi-card"><div><div class="kpi-value">${pendingVal}</div><div class="kpi-label">Awaiting validation</div></div><span class="badge badge-warning">Action</span></div>
+            <div class="kpi-card"><div><div class="kpi-value">92.4%</div><div class="kpi-label">Compliance rate</div></div><span class="badge badge-success">+1.8%</span></div>
+            <div class="kpi-card"><div><div class="kpi-value" style="font-size:21px;">12 <small style="font-size:11px;color:#7C7C7C;">30d</small> · 18 <small style="font-size:11px;color:#7C7C7C;">60d</small></div><div class="kpi-label">FAC expiring soon</div></div><span class="badge badge-error">Monitor</span></div>
+            <div class="kpi-card"><div><div class="kpi-value">${openAI}</div><div class="kpi-label">AI findings open</div></div><span class="badge badge-info">Review</span></div>
+          </div>
+
+          <div class="grid-main-side">
+            <div class="card">
+              <h3 style="margin:0 0 14px; font-size:17px;">Action Queue</h3>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                ${state.records.filter(r => r.revision && r.revision.status === 'PENDING').map(r => `
+                  <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border:1px solid #F9C6C9; background:#FFF8F8; border-radius:14px; gap:10px;">
+                    <div>
+                      <span class="badge badge-warning">Revision Pending</span>
+                      <strong style="display:block; margin-top:4px; font-size:14px;">${r.trainee} · ${r.revision.oldVal} → ${r.revision.newVal}</strong>
+                      <span style="font-size:12.5px; color:var(--ga-neutral-500);">${r.batch} · Requested by ${r.instructor}</span>
+                    </div>
+                    <button class="btn btn-sm btn-primary" onclick="state.headView='records'; state.headRecordsTab='validation'; state.drawer={type:'record_detail', payload:'${r.id}'}; render()">Review</button>
+                  </div>
+                `).join('')}
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border:1px solid var(--ga-surface-border); border-radius:14px; gap:10px;">
+                  <div>
+                    <span class="badge badge-error">High-Risk Crew</span>
+                    <strong style="display:block; margin-top:4px; font-size:14px;">Lina Marlina · FAC expires in 12 days</strong>
+                    <span style="font-size:12.5px; color:var(--ga-neutral-500);">Base DPS · SFA · 2 mandatory subjects incomplete</span>
+                  </div>
+                  <button class="btn btn-sm btn-secondary" onclick="state.headView='compliance'; state.headComplianceTab='fac_risk'; render()">Open</button>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border:1px solid var(--ga-surface-border); border-radius:14px; gap:10px;">
+                  <div>
+                    <span class="badge badge-info">Validation Queue</span>
+                    <strong style="display:block; margin-top:4px; font-size:14px;">FA-REC-24-07 · Safety & Emergency Procedures</strong>
+                    <span style="font-size:12.5px; color:var(--ga-neutral-500);">Instructor: Rina Wulandari · Auto-Synced</span>
+                  </div>
+                  <button class="btn btn-sm btn-secondary" onclick="state.headView='records'; state.headRecordsTab='validation'; render()">Validate</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="card card-sm">
+                <h4 style="margin:0 0 4px;">Compliance Trend (Monthly)</h4>
+                <span style="font-size:12px; color:var(--ga-neutral-500);">Mandatory recurrent training completion</span>
+                <div class="bar-chart">
+                  ${trend.map(([m, val]) => `
+                    <div class="bar-col">
+                      <span class="bar-val">${val}%</span>
+                      <div class="bar-fill" style="height:${(val - 75) * 4.5}px;"></div>
+                      <span class="bar-lbl">${m}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="card card-sm" style="background:linear-gradient(135deg, #F3F0FF 0%, #EAF3FC 100%); border-color:#D6D0F7;">
+                <div style="display:flex; align-items:center; gap:6px; color:#5B21B6; font-size:12px; font-weight:700; margin-bottom:6px;">${ICONS.sparkle} AI INSIGHT</div>
+                <strong style="font-size:15px; display:block; margin-bottom:4px;">${highRisk} crew at HIGH FAC risk</strong>
+                <p style="font-size:13px; color:var(--ga-neutral-600); margin:0 0 12px;">AI recommends forwarding priority batches to Cabin Planning Assignment before the 12-month deadline.</p>
+                <button class="btn btn-sm btn-ai" onclick="state.headView='compliance'; state.headComplianceTab='fac_risk'; render()">Open FAC Risk Prediction</button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (v === 'records') {
+        const list = state.records.filter(r => !state.valFilterFlagged || r.flag || (r.revision && r.revision.status === 'PENDING'));
+
+        header = `
+          <div class="header-band">
+            <div class="header-inner">
+              <div>
+                <div class="header-kicker">Training Records · UC-07 & UC-08</div>
+                <h1 class="header-title">Validation & AI Findings</h1>
+                <p class="header-sub">Review auto-flagged No-Show/Re-Exam records, approve revisions, and confirm AI anomalies.</p>
+              </div>
+              ${state.headRecordsTab === 'validation' ? `
+                <button class="btn btn-primary" ${state.valSelectedIds.length === 0 ? 'disabled' : ''} onclick="batchValidateSelected()">Validate Selected (${state.valSelectedIds.length})</button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+
+        body = `
+          <div class="subtabs">
+            <button class="subtab ${state.headRecordsTab === 'validation' ? 'active' : ''}" onclick="state.headRecordsTab='validation'; render()">Validation Queue (UC-07)</button>
+            <button class="subtab ${state.headRecordsTab === 'ai_findings' ? 'active' : ''}" onclick="state.headRecordsTab='ai_findings'; render()">AI Findings (UC-08) · ${state.aiFindings.filter(a => a.status === 'OPEN').length}</button>
+          </div>
+
+          ${state.headRecordsTab === 'validation' ? `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+                <div style="display:flex; gap:8px;">
+                  <button class="btn btn-xs ${!state.valFilterFlagged ? 'btn-primary' : 'btn-secondary'}" onclick="state.valFilterFlagged=false; render()">All (${state.records.length})</button>
+                  <button class="btn btn-xs ${state.valFilterFlagged ? 'btn-danger' : 'btn-secondary'}" onclick="state.valFilterFlagged=true; render()">Flagged / Pending Revision</button>
+                </div>
+                <span style="font-size:12.5px; color:var(--ga-neutral-500);">Click any row to open Record Detail & Revision drawer</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th style="width:36px;"></th><th>Class</th><th>Trainee</th><th>Attendance</th><th>Score</th><th>Result</th><th>Revision</th><th>Validation</th></tr></thead>
+                  <tbody>
+                    ${list.map(r => {
+                      const canCheck = r.validation !== 'VALIDATED' && !(r.revision && r.revision.status === 'PENDING');
+                      const checked = state.valSelectedIds.includes(r.id);
+                      return `
+                        <tr class="${r.flag ? 'row-flagged' : ''}" style="cursor:pointer;" onclick="state.drawer={type:'record_detail', payload:'${r.id}'}; render()">
+                          <td onclick="event.stopPropagation()">
+                            <input type="checkbox" ${!canCheck ? 'disabled' : ''} ${checked ? 'checked' : ''} onchange="toggleValSelect('${r.id}')" />
+                          </td>
+                          <td><span class="badge badge-navy">${r.batch}</span></td>
+                          <td><strong>${r.trainee}</strong><br/><span style="font-size:12px; color:var(--ga-neutral-500);">${r.material}</span></td>
+                          <td>${getStatusBadge(r.attendance)}</td>
+                          <td><strong>${r.score ?? '—'}</strong></td>
+                          <td>${getStatusBadge(r.result)}</td>
+                          <td>${r.revision ? getStatusBadge(r.revision.status) : '—'}</td>
+                          <td>${getStatusBadge(r.validation)}</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : `
+            <div class="grid-3">
+              ${state.aiFindings.map(a => `
+                <div class="card card-sm" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                      <span class="badge badge-navy">${a.batch}</span>
+                      ${getStatusBadge(a.status)}
+                    </div>
+                    <h4 style="margin:0 0 6px; font-size:15.5px;">${a.title}</h4>
+                    <div style="margin-bottom:8px;">
+                      <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:600; margin-bottom:4px;">
+                        <span>AI Confidence</span><span>${a.confidence}%</span>
+                      </div>
+                      <div style="height:6px; background:#E2EAF1; border-radius:99px; overflow:hidden;">
+                        <div style="height:100%; width:${a.confidence}%; background:${a.confidence >= 85 ? 'var(--ga-error-500)' : 'var(--ga-orange)'};"></div>
+                      </div>
+                    </div>
+                    <p style="font-size:13px; color:var(--ga-neutral-600); margin:0 0 8px;">${a.reason}</p>
+                    <div style="font-size:12px; background:var(--ga-page-tint); padding:8px 10px; border-radius:10px; color:var(--ga-neutral-600);">${a.evidence}</div>
+                  </div>
+                  <div style="display:flex; gap:8px;">
+                    <button class="btn btn-sm btn-secondary" style="flex:1;" onclick="setAiFindingStatus('${a.id}','REJECTED')">Reject</button>
+                    <button class="btn btn-sm btn-primary" style="flex:1;" onclick="setAiFindingStatus('${a.id}','CONFIRMED')">Confirm Finding</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        `;
+      } else if (v === 'compliance') {
+        const riskList = state.facRisks.filter(f => state.facRiskFilter === 'ALL' || f.level === state.facRiskFilter);
+        const selRisk = state.facRisks.find(f => f.id === state.selectedFacRiskId) || state.facRisks[0];
+
+        header = `
+          <div class="header-band">
+            <div class="header-inner">
+              <div>
+                <div class="header-kicker">Compliance · UC-10 & UC-11</div>
+                <h1 class="header-title">Mandatory Training & FAC Risk</h1>
+                <p class="header-sub">Proactive 12-month DJPU FAC compliance monitoring with AI Risk Prediction.</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        body = `
+          <div class="subtabs">
+            <button class="subtab ${state.headComplianceTab === 'mandatory' ? 'active' : ''}" onclick="state.headComplianceTab='mandatory'; render()">Mandatory Training (UC-10)</button>
+            <button class="subtab ${state.headComplianceTab === 'fac_risk' ? 'active' : ''}" onclick="state.headComplianceTab='fac_risk'; render()">AI FAC Risk Prediction (UC-11)</button>
+          </div>
+
+          ${state.headComplianceTab === 'mandatory' ? `
+            <div class="grid-3">
+              ${state.mandatoryCrew.map(c => `
+                <div class="card card-sm">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <div>
+                      <strong style="font-size:15.5px; display:block;">${c.name}</strong>
+                      <span style="font-size:12px; color:var(--ga-neutral-500);">${c.rank} · ${c.unit} · NIP ${c.nip}</span>
+                    </div>
+                    ${getStatusBadge(c.status)}
+                  </div>
+                  <div style="font-size:12.5px; font-weight:600; margin-bottom:6px;">${c.done} / ${c.total} mandatory subjects completed</div>
+                  <div style="height:7px; background:#E2EAF1; border-radius:99px; overflow:hidden; margin-bottom:14px;">
+                    <div style="height:100%; width:${(c.done / c.total) * 100}%; background:${c.status === 'COMPLETE' ? 'var(--ga-success-600)' : 'var(--ga-error-500)'};"></div>
+                  </div>
+                  ${c.status === 'INCOMPLETE' ? `
+                    <button class="btn btn-sm btn-secondary" style="width:100%;" onclick="state.drawer={type:'incomplete_detail', payload:'${c.id}'}; render()">
+                      ${c.reminded ? 'Reminder Sent · View Detail' : 'Inspect Missing & Remind'}
+                    </button>
+                  ` : `<div style="font-size:12.5px; color:var(--ga-success-600); font-weight:600;">${ICONS.check} All mandatory subjects complete</div>`}
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+              ${['ALL', 'HIGH', 'MEDIUM', 'LOW', 'NOT_AVAILABLE'].map(lv => `
+                <button class="btn btn-xs ${state.facRiskFilter === lv ? 'btn-primary' : 'btn-secondary'}" onclick="state.facRiskFilter='${lv}'; render()">${lv.replace('_', ' ')}</button>
+              `).join('')}
+            </div>
+
+            <div class="grid-main-side">
+              <div class="card">
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Crew</th><th>AI Risk Score</th><th>Level</th><th>FAC Expiry</th><th>Cabin Planning</th></tr></thead>
+                    <tbody>
+                      ${riskList.map(f => `
+                        <tr style="cursor:pointer; ${f.id === state.selectedFacRiskId ? 'background:#EAF3FC;' : ''}" onclick="state.selectedFacRiskId='${f.id}'; render()">
+                          <td><strong>${f.name}</strong><br/><span style="font-size:12px; color:var(--ga-neutral-500);">${f.rank} · ${f.unit}</span></td>
+                          <td>
+                            ${f.score !== null ? `
+                              <div style="display:flex; align-items:center; gap:8px;">
+                                <div style="width:70px; height:6px; background:#E2EAF1; border-radius:99px; overflow:hidden;">
+                                  <div style="height:100%; width:${f.score}%; background:${f.level === 'HIGH' ? 'var(--ga-error-500)' : f.level === 'MEDIUM' ? 'var(--ga-orange)' : 'var(--ga-success-600)'};"></div>
+                                </div>
+                                <strong>${f.score}</strong>
+                              </div>
+                            ` : '<span style="font-size:12px; color:var(--ga-neutral-500);">No prediction</span>'}
+                          </td>
+                          <td>${getStatusBadge(f.level)}</td>
+                          <td>${f.expiry}</td>
+                          <td><span class="badge ${f.forward === 'SENT' ? 'badge-success' : 'badge-neutral'}">${f.forward === 'SENT' ? 'SENT' : 'NOT SENT'}</span></td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span style="font-size:12px; font-weight:700; color:#5B21B6;">${ICONS.sparkle} WHY AT RISK</span>
+                  ${getStatusBadge(selRisk.level)}
+                </div>
+                <h3 style="margin:0 0 12px;">${selRisk.name}</h3>
+                <div style="background:var(--ga-page-tint); border-radius:14px; padding:12px 14px; margin-bottom:14px;">
+                  <strong style="font-size:12px; color:var(--ga-neutral-500); display:block; margin-bottom:6px;">AI REASONS</strong>
+                  <ul style="margin:0; padding-left:18px; font-size:13px; color:var(--ga-neutral-600); line-height:1.5;">
+                    ${selRisk.reasons.map(rs => `<li>${rs}</li>`).join('')}
+                  </ul>
+                </div>
+
+                ${selRisk.recommended.length ? `
+                  <strong style="font-size:12px; color:var(--ga-neutral-500); display:block; margin-bottom:8px;">RECOMMENDED CLASS BATCHES</strong>
+                  <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
+                    ${selRisk.recommended.map(rc => `<div style="border:1px solid var(--ga-info-200); background:var(--ga-info-050); border-radius:12px; padding:10px 12px; font-size:12.5px; font-weight:600; color:var(--ga-brand-navy);">${rc}</div>`).join('')}
+                  </div>
+                  <div style="display:flex; gap:8px;">
+                    <button class="btn btn-sm btn-secondary" style="flex:1;" onclick="showToast('Prediction dismissed')">Dismiss</button>
+                    <button class="btn btn-sm btn-primary" style="flex:1;" onclick="forwardFacRisk('${selRisk.id}')">${selRisk.forward === 'SENT' ? 'Forwarded ✓' : 'Accept & Forward'}</button>
+                  </div>
+                ` : `<p style="font-size:13px; color:var(--ga-neutral-500);">No urgent class recommendation required.</p>`}
+              </div>
+            </div>
+          `}
+        `;
+      } else if (v === 'reports') {
+        const unvalidatedCount = state.records.filter(r => r.validation !== 'VALIDATED').length;
+
+        header = `
+          <div class="header-band">
+            <div class="header-inner">
+              <div>
+                <div class="header-kicker">Compliance Reports · UC-12</div>
+                <h1 class="header-title">Compliance Report to HO</h1>
+                <p class="header-sub">Generate validated compliance recaps for HO Training Record & DJPU FAC renewal.</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        body = `
+          <div class="subtabs">
+            <button class="subtab ${state.headReportsTab === 'create' ? 'active' : ''}" onclick="state.headReportsTab='create'; render()">Create Report</button>
+            <button class="subtab ${state.headReportsTab === 'history' ? 'active' : ''}" onclick="state.headReportsTab='history'; render()">Report History (${state.complianceReports.length})</button>
+          </div>
+
+          ${state.headReportsTab === 'create' ? `
+            <div class="grid-report-3">
+              <div class="card card-sm">
+                <h4 style="margin:0 0 12px;">Report Setup</h4>
+                <label class="label">Period Start</label>
+                <input class="input" style="margin-bottom:10px;" type="text" value="01 Nov 2026" readonly />
+                <label class="label">Period End</label>
+                <input class="input" style="margin-bottom:10px;" type="text" value="30 Nov 2026" readonly />
+                <label class="label">Recipient (External Unit)</label>
+                <select class="select" style="margin-bottom:12px;">
+                  <option>HO Training Record · HEAD_OFFICE</option>
+                  <option>DJPU Audit Desk · REGULATOR</option>
+                </select>
+                <label class="label">Included Classes</label>
+                <div style="font-size:12.5px; display:flex; flex-direction:column; gap:6px;">
+                  <label><input type="checkbox" checked /> FA-REC-24-07 (SEP Recurrent)</label>
+                  <label><input type="checkbox" checked /> FA-INI-24-03 (Dangerous Goods)</label>
+                  <label><input type="checkbox" checked /> FA-REC-24-05 (First Aid)</label>
+                </div>
+              </div>
+
+              <div class="card card-sm">
+                <span class="badge badge-info">PREVIEW · READ-ONLY</span>
+                <h3 style="margin:8px 0 14px;">Compliance Recap · November 2026</h3>
+                <div class="kpi-grid-3" style="margin-bottom:14px;">
+                  <div style="background:var(--ga-page-tint); padding:10px; border-radius:12px; text-align:center;"><strong style="font-size:18px; color:var(--ga-brand-navy);">92.4%</strong><div style="font-size:11px; color:var(--ga-neutral-500);">Complete</div></div>
+                  <div style="background:var(--ga-page-tint); padding:10px; border-radius:12px; text-align:center;"><strong style="font-size:18px; color:var(--ga-success-600);">68</strong><div style="font-size:11px; color:var(--ga-neutral-500);">Pass</div></div>
+                  <div style="background:var(--ga-page-tint); padding:10px; border-radius:12px; text-align:center;"><strong style="font-size:18px; color:var(--ga-error-500);">6</strong><div style="font-size:11px; color:var(--ga-neutral-500);">Re-Exam / No-Show</div></div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Class</th><th>Material</th><th>Trainees</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="badge badge-navy">FA-REC-24-07</span></td><td>SEP Recurrent</td><td>30</td><td>${unvalidatedCount > 0 ? '<span class="badge badge-error">Unvalidated</span>' : '<span class="badge badge-success">All Valid</span>'}</td></tr>
+                      <tr><td><span class="badge badge-navy">FA-INI-24-03</span></td><td>Dangerous Goods</td><td>24</td><td><span class="badge badge-success">All Valid</span></td></tr>
+                      <tr><td><span class="badge badge-navy">FA-REC-24-05</span></td><td>First Aid</td><td>20</td><td><span class="badge badge-success">All Valid</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card card-sm">
+                <h4 style="margin:0 0 10px;">Validity Check & Sign</h4>
+                ${unvalidatedCount > 0 ? `
+                  <div style="background:var(--ga-error-050); border:1px solid #F9C6C9; border-radius:12px; padding:12px; font-size:12.5px; color:var(--ga-error-500); margin-bottom:14px;">
+                    <strong>Blocked (UC-12 Alt 2.1):</strong> ${unvalidatedCount} records are not yet VALIDATED. Validate them in Training Records first, or click quick-validate below to test sending.
+                  </div>
+                  <button class="btn btn-sm btn-secondary" style="width:100%; margin-bottom:10px;" onclick="quickValidateAllForDemo()">Quick-Validate All (Demo)</button>
+                ` : `
+                  <div style="background:var(--ga-success-050); border-radius:12px; padding:12px; font-size:12.5px; color:var(--ga-success-600); margin-bottom:14px;">
+                    ${ICONS.check} All records VALIDATED. No pending revisions.
+                  </div>
+                `}
+                <button class="btn btn-primary" style="width:100%;" ${unvalidatedCount > 0 ? 'disabled' : ''} onclick="sendComplianceReport()">Sign & Send to HO</button>
+              </div>
+            </div>
+          ` : `
+            <div class="card">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Report ID</th><th>Title</th><th>Recipient</th><th>Period</th><th>Sent At</th><th>Status</th><th>Delivery Proof</th></tr></thead>
+                  <tbody>
+                    ${state.complianceReports.map(c => `
+                      <tr>
+                        <td><strong>${c.id}</strong></td>
+                        <td>${c.title}</td>
+                        <td>${c.recipient}</td>
+                        <td>${c.period}</td>
+                        <td>${c.sentAt}</td>
+                        <td>${getStatusBadge(c.status)}</td>
+                        <td style="font-family:monospace; font-size:12px;">${c.proof}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `}
+        `;
+      } else if (v === 'master') {
+        header = `
+          <div class="header-band">
+            <div class="header-inner">
+              <div>
+                <div class="header-kicker">Master · UC-09 Master Record & Master Data</div>
+                <h1 class="header-title">${state.headMasterView === 'overview' ? 'Master' : state.headMasterView === 'master_record' ? 'Master Record (Auto-Sync)' : 'Master Data (9 Tabs)'}</h1>
+                <p class="header-sub">Single source of truth for Garuda Indonesia Training Center.</p>
+              </div>
+              ${state.headMasterView !== 'overview' ? `<button class="btn btn-glass" onclick="state.headMasterView='overview'; render()">← Back to Master Overview</button>` : ''}
+            </div>
+          </div>
+        `;
+
+        if (state.headMasterView === 'overview') {
+          body = `
+            <div class="grid-2">
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <span class="badge badge-info">UC-09 · AUTO-SYNC</span>
+                  <span class="badge badge-success">Last sync 06:00 · SUCCESS</span>
+                </div>
+                <h2 style="margin:0 0 8px;">Master Record</h2>
+                <p style="font-size:13.5px; color:var(--ga-neutral-600); margin:0 0 18px;">Digital Master Database auto-merged from QR attendance, online exams, and signed instructor reports. Read-only with full revision audit trail.</p>
+                <button class="btn btn-primary" onclick="state.headMasterView='master_record'; render()">Open Master Record</button>
+              </div>
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <span class="badge badge-navy">9 REFERENCE TABS</span>
+                </div>
+                <h2 style="margin:0 0 8px;">Master Data</h2>
+                <p style="font-size:13.5px; color:var(--ga-neutral-600); margin:0 0 18px;">Manage classes & sessions, users & roles, training types, materials, mandatory requirements matrix, question bank, external units, Sync Log, and Audit Log.</p>
+                <button class="btn btn-primary" onclick="state.headMasterView='master_data'; render()">Open Master Data</button>
+              </div>
+            </div>
+          `;
+        } else if (state.headMasterView === 'master_record') {
+          const rows = state.records.filter(r =>
+            (state.masterFilterClass === 'ALL' || r.batch === state.masterFilterClass) &&
+            (r.trainee.toLowerCase().includes(state.masterSearch.toLowerCase()) || r.nip.includes(state.masterSearch) || r.batch.toLowerCase().includes(state.masterSearch.toLowerCase()))
+          );
+          body = `
+            <div class="card">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+                <div style="display:flex; gap:10px; flex-wrap:wrap; flex:1;">
+                  <input class="input" style="max-width:260px;" placeholder="Search trainee, NIP, or class..." value="${state.masterSearch}" oninput="state.masterSearch=this.value; render()" />
+                  <select class="select" style="max-width:190px;" onchange="state.masterFilterClass=this.value; render()">
+                    <option value="ALL">All Classes</option>
+                    <option value="FA-REC-24-07">FA-REC-24-07</option>
+                    <option value="FA-INI-24-03">FA-INI-24-03</option>
+                    <option value="FA-REC-24-05">FA-REC-24-05</option>
+                  </select>
+                </div>
+                <button class="btn btn-sm btn-primary" onclick="exportMasterCSV()">${ICONS.download} Export CSV</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Trainee</th><th>Unit</th><th>Rank</th><th>Class</th><th>Material</th><th>Attendance</th><th>Score</th><th>Result</th><th>Validation</th></tr></thead>
+                  <tbody>
+                    ${rows.map(r => `
+                      <tr class="${r.flag ? 'row-flagged' : ''}">
+                        <td><strong>${r.trainee}</strong><br/><span style="font-size:11.5px; color:var(--ga-neutral-500);">${r.nip}</span></td>
+                        <td>${r.unit}</td>
+                        <td>${r.rank}</td>
+                        <td><span class="badge badge-navy">${r.batch}</span></td>
+                        <td>${r.material}</td>
+                        <td>${getStatusBadge(r.attendance)}</td>
+                        <td><strong>${r.score ?? '—'}</strong></td>
+                        <td>${getStatusBadge(r.result)}</td>
+                        <td>${getStatusBadge(r.validation)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        } else {
+          const tabs = [
+            ['classes', 'Classes & Sessions'], ['users', 'Users & Roles'], ['types', 'Training Types'],
+            ['materials', 'Materials'], ['requirements', 'Requirements'], ['questions', 'Question Bank'],
+            ['units', 'External Units'], ['sync_log', 'Sync Log'], ['audit_log', 'Audit Log']
+          ];
+          body = `
+            <div class="subtabs">
+              ${tabs.map(([k, l]) => `<button class="subtab ${state.headMasterDataTab === k ? 'active' : ''}" onclick="state.headMasterDataTab='${k}'; render()">${l}</button>`).join('')}
+            </div>
+            <div class="card">${renderMasterDataTabContent()}</div>
+          `;
+        }
+      } else if (v === 'profile') {
+        return renderProfilePage();
+      }
+
+      return `${header}<main class="main-container">${body}</main>`;
+    }
+
+    function renderMasterDataTabContent() {
+      const t = state.headMasterDataTab;
+      if (t === 'requirements') {
+        return `
+          <h3 style="margin:0 0 6px;">Mandatory Training Requirements Matrix</h3>
+          <p style="margin:0 0 16px; font-size:13px; color:var(--ga-neutral-500);">Toggle checkboxes to configure mandatory subjects per Crew Rank (used by UC-10 Complete/Incomplete calculation).</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Material</th><th>FA</th><th>SFA</th><th>PURSER</th><th>CHIEF_PURSER</th></tr></thead>
+              <tbody>
+                ${state.requirementsMatrix.map((row, idx) => `
+                  <tr>
+                    <td><strong>${row.material}</strong></td>
+                    ${['FA', 'SFA', 'PURSER', 'CHIEF_PURSER'].map(rk => `
+                      <td><input type="checkbox" ${row[rk] ? 'checked' : ''} onchange="state.requirementsMatrix[${idx}].${rk}=this.checked; addAudit('UPDATE','training_requirement','${row.material}'); showToast('Updated requirement matrix','success');" /></td>
+                    `).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      if (t === 'audit_log') {
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h3 style="margin:0;">Audit Log (Read-Only)</h3>
+            <span class="badge badge-info">Live session actions recorded</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Log ID</th><th>Actor</th><th>Action</th><th>Entity</th><th>Entity ID</th><th>Timestamp</th></tr></thead>
+              <tbody>
+                ${state.auditLogs.map(a => `
+                  <tr><td><strong>${a.id}</strong></td><td>${a.actor}</td><td><span class="badge badge-navy">${a.action}</span></td><td>${a.entity}</td><td>${a.entityId}</td><td>${a.time}</td></tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      if (t === 'sync_log') {
+        return `
+          <h3 style="margin:0 0 14px;">Sync Log (Read-Only)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Sync ID</th><th>Source System</th><th>Status</th><th>Started</th><th>Finished</th><th>Summary</th></tr></thead>
+              <tbody>
+                ${state.syncLogs.map(s => `
+                  <tr><td><strong>${s.id}</strong></td><td>${s.source}</td><td>${getStatusBadge(s.status === 'SUCCESS' ? 'APPROVED' : 'PENDING')}</td><td>${s.started}</td><td>${s.finished}</td><td>${s.items}</td></tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      if (t === 'classes') {
+        return `
+          <h3 style="margin:0 0 14px;">Classes & Sessions</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Batch Code</th><th>Material</th><th>Date & Time</th><th>Room</th><th>Instructor</th><th>Status</th></tr></thead>
+              <tbody>
+                ${state.sessions.map(s => `<tr><td><span class="badge badge-navy">${s.batch}</span></td><td><strong>${s.material}</strong></td><td>${s.date} · ${s.time}</td><td>${s.room}</td><td>${s.instructor}</td><td>${getStatusBadge(s.status)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      if (t === 'users') {
+        return `
+          <h3 style="margin:0 0 14px;">Users & Roles (Office 365 Accounts)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Office 365 Email</th><th>Role</th><th>NIP</th><th>Status</th></tr></thead>
+              <tbody>
+                ${Object.values(DEMO_USERS).map(u => `<tr><td><strong>${u.name}</strong></td><td>${u.email}</td><td><span class="badge badge-info">${u.role}</span></td><td>${u.nip}</td><td><span class="badge badge-success">ACTIVE</span></td></tr>`).join('')}
+                <tr><td><strong>Sari Maharani</strong></td><td>sari.m@garuda-indonesia.com</td><td><span class="badge badge-neutral">TRAINEE</span></td><td>199504052019</td><td><span class="badge badge-error">INACTIVE</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      if (t === 'questions') {
+        return `
+          <h3 style="margin:0 0 14px;">Question Bank — Safety & Emergency Procedures</h3>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${state.examQuestions.map((q, i) => `<div style="padding:12px 14px; border:1px solid var(--ga-surface-border); border-radius:12px;"><strong>Q${i + 1}:</strong> ${q.q} <span class="badge badge-success" style="margin-left:6px;">Ans: ${q.options[q.correct]}</span></div>`).join('')}
+          </div>
+        `;
+      }
+      return `
+        <h3 style="margin:0 0 8px; text-transform:capitalize;">${t.replace('_', ' ')}</h3>
+        <p style="color:var(--ga-neutral-600); font-size:13.5px;">Reference master table configured for Garuda Indonesia Training Center (12-month Recurrent FAC validity, 75.00 passing score, HO Training Record & Cabin Planning Assignment external endpoints).</p>
+      `;
+    }
+
+    function toggleValSelect(id) {
+      if (state.valSelectedIds.includes(id)) state.valSelectedIds = state.valSelectedIds.filter(x => x !== id);
+      else state.valSelectedIds.push(id);
+      render();
+    }
+
+    function batchValidateSelected() {
+      state.valSelectedIds.forEach(id => {
+        const r = state.records.find(x => x.id === id);
+        if (r) r.validation = 'VALIDATED';
+      });
+      addAudit('UPDATE', 'training_record', `BATCH_${state.valSelectedIds.length}`);
+      showToast(`Validated ${state.valSelectedIds.length} training records!`, 'success');
+      state.valSelectedIds = [];
+      render();
+    }
+
+    function setAiFindingStatus(id, st) {
+      const a = state.aiFindings.find(x => x.id === id);
+      if (a) { a.status = st; addAudit('UPDATE', 'ai_anomaly_finding', id); showToast(`AI finding marked ${st}`, 'success'); render(); }
+    }
+
+    function forwardFacRisk(id) {
+      const f = state.facRisks.find(x => x.id === id);
+      if (f) { f.forward = 'SENT'; addAudit('UPDATE', 'fac_risk_prediction', id); showToast(`Forwarded ${f.name} priority schedule to Cabin Planning Assignment`, 'success'); render(); }
+    }
+
+    function quickValidateAllForDemo() {
+      state.records.forEach(r => {
+        if (r.revision && r.revision.status === 'PENDING') r.revision.status = 'APPROVED';
+        r.validation = 'VALIDATED';
+      });
+      addAudit('UPDATE', 'training_record', 'ALL_VALIDATED');
+      showToast('All records validated! You can now Sign & Send Compliance Report.', 'success');
+      render();
+    }
+
+    function sendComplianceReport() {
+      const id = 'CR-2611-04';
+      state.complianceReports.unshift({
+        id, title: 'Compliance Nov 2026', recipient: 'HO Training Record',
+        period: '01–30 Nov 2026', signedAt: 'Just now', sentAt: 'Just now',
+        status: 'REPORTED', proof: 'HO-TR-RCPT-2611-0091'
+      });
+      addAudit('CREATE', 'compliance_report', id);
+      state.headReportsTab = 'history';
+      showToast('Compliance Report signed & delivered to HO Training Record!', 'success');
+      render();
+    }
+
+    function exportMasterCSV() {
+      const header = ['Record ID', 'Trainee', 'NIP', 'Unit', 'Rank', 'Class', 'Material', 'Attendance', 'Score', 'Result', 'Validation'];
+      const rows = state.records.map(r => [r.id, r.trainee, r.nip, r.unit, r.rank, r.batch, r.material, r.attendance, r.score ?? '', r.result, r.validation]);
+      downloadCSV('GITC_Master_Record_Nov2026.csv', [header, ...rows]);
+    }
+
+    /* ==========================================================================
+       ROLE 3: TRAINEE MOBILE APP VIEWPORT
+       ========================================================================== */
+    function renderTraineeMobile() {
+      const v = state.traineeView;
+      const ekoRec = state.records.find(r => r.nip === '199808302021');
+      let screen = '';
+
+      if (v === 'home') {
+        screen = `
+          <div style="background:linear-gradient(135deg,#002561,#02102B); color:#fff; padding:18px 20px 28px; border-radius:0 0 28px 28px;">
+            <div style="font-size:12px; color:#1FC4F4; font-weight:600;">Monday, 30 Nov 2026</div>
+            <h2 style="margin:2px 0 4px; font-size:22px;">Hi, Eko</h2>
+            <p style="margin:0; font-size:12.5px; color:var(--ga-dark-label);">Purser · Base DPS · NIP 199808302021</p>
+
+            <div style="margin-top:16px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); border-radius:18px; padding:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span style="font-size:11.5px; color:var(--ga-dark-label); font-weight:600;">FLIGHT ATTENDANT CERTIFICATE</span>
+                <span class="badge badge-success">VALID</span>
+              </div>
+              <strong style="font-size:16px; display:block;">Expires 14 Jan 2027</strong>
+              <span style="font-size:12px; color:#1FC4F4;">45 days remaining · 1 Re-Exam pending</span>
+            </div>
+          </div>
+
+          <div style="padding:16px 18px;">
+            <h4 style="margin:0 0 10px; font-size:14px;">Active Session Today</h4>
+            <div class="card card-sm" style="margin-bottom:14px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span class="badge badge-navy">FA-REC-24-07</span>
+                ${getStatusBadge(ekoRec.attendance)}
+              </div>
+              <strong style="font-size:15px; display:block; margin-bottom:4px;">Safety & Emergency Procedures</strong>
+              <span style="font-size:12px; color:var(--ga-neutral-500); display:block; margin-bottom:12px;">08:00–10:00 · Room B-201 · Rina Wulandari</span>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <button class="btn btn-sm btn-primary" onclick="state.traineeView='scan'; render()">${ICONS.qr} Scan QR</button>
+                <button class="btn btn-sm btn-secondary" onclick="openTraineeExam()">Start Exam</button>
+              </div>
+            </div>
+
+            <div class="card card-sm" style="background:linear-gradient(135deg,#F3F0FF,#EAF3FC); border-color:#D6D0F7;">
+              <div style="font-size:11.5px; font-weight:700; color:#5B21B6; margin-bottom:4px;">${ICONS.sparkle} AI STUDY TIPS (UC-17)</div>
+              <strong style="font-size:13.5px; display:block; margin-bottom:4px;">Re-Exam Remedial Plan Ready</strong>
+              <p style="font-size:12px; color:var(--ga-neutral-600); margin:0 0 10px;">3 targeted topics identified from your SEP score (62).</p>
+              <button class="btn btn-xs btn-ai" onclick="state.traineeView='history'; state.traineeSelectedHistoryId='TR005'; render()">Open AI Study Plan</button>
+            </div>
+          </div>
+        `;
+      } else if (v === 'schedule') {
+        screen = `
+          <div style="padding:18px;">
+            <h3 style="margin:0 0 14px;">My Training Schedule</h3>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${state.sessions.slice(0, 3).map(s => `
+                <div class="card card-sm">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                    <span class="badge badge-navy">${s.batch}</span>${getStatusBadge(s.status)}
+                  </div>
+                  <strong style="font-size:14px; display:block;">${s.material}</strong>
+                  <span style="font-size:12px; color:var(--ga-neutral-500);">${s.date} · ${s.time} · ${s.room}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (v === 'scan') {
+        screen = `
+          <div style="padding:18px; text-align:center;">
+            <h3 style="margin:0 0 4px;">Scan Attendance QR (UC-14)</h3>
+            <p style="font-size:12.5px; color:var(--ga-neutral-500); margin:0;">Point camera at instructor's projector QR code</p>
+            <div class="scanner-box">
+              <div class="scan-line"></div>
+              <span style="color:rgba(255,255,255,0.45); font-size:12px;">Camera Active</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:16px;">
+              <button class="btn btn-primary" onclick="traineeScanQR('VALID')">Scan Valid Session QR (FA-REC-24-07)</button>
+              <button class="btn btn-sm btn-danger-soft" onclick="traineeScanQR('EXPIRED')">Simulate Expired QR</button>
+              <button class="btn btn-sm btn-danger-soft" onclick="traineeScanQR('WRONG')">Simulate Wrong Material QR</button>
+            </div>
+          </div>
+        `;
+      } else if (v === 'exam') {
+        screen = `
+          <div style="padding:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <div>
+                <h3 style="margin:0; font-size:16px;">SEP Online Exam (UC-15)</h3>
+                <span class="badge badge-success" style="margin-top:4px;">Auto-save active</span>
+              </div>
+              <span class="badge badge-navy">58:42</span>
+            </div>
+
+            ${state.traineeExamSubmitted ? `
+              <div class="card card-sm" style="text-align:center; padding:24px 16px;">
+                <h2 style="margin:0 0 6px; color:${state.traineeExamScore >= 75 ? 'var(--ga-success-600)' : 'var(--ga-error-500)'};">${state.traineeExamScore} / 100</h2>
+                <div style="margin-bottom:10px;">${getStatusBadge(state.traineeExamScore >= 75 ? 'PASS' : 'RE_EXAM')}</div>
+                <p style="font-size:12.5px; color:var(--ga-neutral-600); margin:0 0 14px;">Result saved directly to Master Database & synced to Instructor's Monitor.</p>
+                <button class="btn btn-sm btn-primary" onclick="state.traineeView='history'; render()">View History</button>
+              </div>
+            ` : `
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                ${state.examQuestions.map((q, qi) => `
+                  <div class="card card-sm">
+                    <strong style="font-size:13px; display:block; margin-bottom:8px;">${qi + 1}. ${q.q}</strong>
+                    <div style="display:flex; flex-direction:column; gap:6px;">
+                      ${q.options.map((opt, oi) => `
+                        <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; padding:7px 10px; border:1px solid ${state.traineeExamAnswers[q.id] === oi ? 'var(--ga-primary-600)' : 'var(--ga-surface-border)'}; background:${state.traineeExamAnswers[q.id] === oi ? 'var(--ga-info-050)' : '#fff'}; border-radius:10px; cursor:pointer;">
+                          <input type="radio" name="${q.id}" ${state.traineeExamAnswers[q.id] === oi ? 'checked' : ''} onchange="state.traineeExamAnswers['${q.id}']=${oi}; render()" />
+                          ${opt}
+                        </label>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+                <button class="btn btn-primary" onclick="submitTraineeExam()">Submit Exam</button>
+              </div>
+            `}
+          </div>
+        `;
+      } else if (v === 'history') {
+        screen = `
+          <div style="padding:18px;">
+            <h3 style="margin:0 0 12px;">Training History (UC-16)</h3>
+            <div class="card card-sm" style="margin-bottom:12px; border-color:${ekoRec.result === 'RE_EXAM' ? '#F9C6C9' : 'var(--ga-surface-border)'};">
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                <span class="badge badge-navy">FA-REC-24-07</span>
+                ${getStatusBadge(ekoRec.result)}
+              </div>
+              <strong style="font-size:14px; display:block;">Safety & Emergency Procedures</strong>
+              <span style="font-size:12px; color:var(--ga-neutral-500);">Score: ${ekoRec.score} · 30 Nov 2026</span>
+            </div>
+
+            <div class="card card-sm" style="background:linear-gradient(135deg,#F3F0FF,#EAF3FC); border-color:#D6D0F7;">
+              <div style="font-size:11.5px; font-weight:700; color:#5B21B6; margin-bottom:8px;">${ICONS.sparkle} AI REMEDIAL STUDY PLAN (UC-17)</div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                ${state.studyPlan.map(sp => `
+                  <div style="background:#fff; border-radius:12px; padding:10px 12px; border:1px solid var(--ga-surface-border);">
+                    <strong style="font-size:13px; display:block; margin-bottom:3px;">${sp.topic}</strong>
+                    <p style="font-size:11.5px; color:var(--ga-neutral-600); margin:0 0 8px;">${sp.tip}</p>
+                    <div style="display:flex; gap:6px;">
+                      ${['NEW', 'IN_PROGRESS', 'DONE'].map(st => `
+                        <button class="btn btn-xs ${sp.status === st ? 'btn-primary' : 'btn-secondary'}" style="padding:4px 8px; font-size:10.5px;" onclick="updateStudyStatus('${sp.id}','${st}')">${st.replace('_', ' ')}</button>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        screen = `
+          <div style="padding:18px;">
+            <div class="card card-sm" style="text-align:center; margin-bottom:14px;">
+              <div class="avatar-circle" style="width:56px; height:56px; font-size:20px; margin:0 auto 10px;">ES</div>
+              <h3 style="margin:0 0 2px;">Eko Saputra</h3>
+              <span style="font-size:12.5px; color:var(--ga-neutral-500);">eko.saputra@garuda-indonesia.com</span>
+              <div style="margin-top:12px; text-align:left; font-size:13px; display:grid; grid-template-columns:1fr 1fr; gap:8px; background:var(--ga-page-tint); padding:12px; border-radius:12px;">
+                <div><span style="color:var(--ga-neutral-500); font-size:11px; display:block;">NIP</span><strong>199808302021</strong></div>
+                <div><span style="color:var(--ga-neutral-500); font-size:11px; display:block;">Crew Rank</span><strong>Purser</strong></div>
+                <div><span style="color:var(--ga-neutral-500); font-size:11px; display:block;">Unit</span><strong>Base DPS</strong></div>
+                <div><span style="color:var(--ga-neutral-500); font-size:11px; display:block;">FAC Status</span><strong style="color:var(--ga-success-600);">VALID</strong></div>
+              </div>
+            </div>
+            <button class="btn btn-danger-soft" style="width:100%;" onclick="logout()">Logout</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="mobile-stage">
+          <div class="phone-frame">
+            <div class="phone-status">
+              <span>09:41</span>
+              <span>GITC Mobile · 5G</span>
+            </div>
+            <div class="phone-screen">${screen}</div>
+            <div class="phone-bottom-nav">
+              <button class="phone-tab ${v === 'home' ? 'active' : ''}" onclick="state.traineeView='home'; render()">${ICONS.home}<span>Home</span></button>
+              <button class="phone-tab ${v === 'schedule' ? 'active' : ''}" onclick="state.traineeView='schedule'; render()">${ICONS.calendar}<span>Schedule</span></button>
+              <button class="phone-tab ${v === 'scan' ? 'active' : ''}" onclick="state.traineeView='scan'; render()">${ICONS.qr}<span>Scan</span></button>
+              <button class="phone-tab ${v === 'history' ? 'active' : ''}" onclick="state.traineeView='history'; render()">${ICONS.history}<span>History</span></button>
+              <button class="phone-tab ${v === 'profile' ? 'active' : ''}" onclick="state.traineeView='profile'; render()">${ICONS.user}<span>Profile</span></button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function traineeScanQR(mode) {
+      if (mode === 'EXPIRED') { showToast('Scan rejected: QR code has expired (UC-14 Alt 2.1)', 'error'); return; }
+      if (mode === 'WRONG') { showToast('Scan rejected: QR does not match today\'s material', 'error'); return; }
+      const rec = state.records.find(r => r.nip === '199808302021');
+      if (rec) { rec.attendance = 'PRESENT'; rec.scanTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
+      addAudit('CREATE', 'attendance', 'TR005');
+      showToast('Attendance recorded as PRESENT! Online Exam unlocked.', 'success');
+      state.traineeView = 'home';
+      render();
+    }
+
+    function openTraineeExam() {
+      const rec = state.records.find(r => r.nip === '199808302021');
+      if (!rec || rec.attendance === 'NO_SHOW') {
+        showToast('Access denied: Please scan attendance QR first (UC-15 Alt 1.1)', 'error');
+        return;
+      }
+      state.traineeView = 'exam';
+      render();
+    }
+
+    function submitTraineeExam() {
+      let correct = 0;
+      state.examQuestions.forEach(q => { if (state.traineeExamAnswers[q.id] === q.correct) correct++; });
+      const score = Math.round((correct / state.examQuestions.length) * 100);
+      state.traineeExamScore = score;
+      state.traineeExamSubmitted = true;
+      const rec = state.records.find(r => r.nip === '199808302021');
+      if (rec) {
+        rec.score = score;
+        rec.result = score >= 75 ? 'PASS' : 'RE_EXAM';
+        rec.flag = score >= 75 ? null : 'Score below 75';
+      }
+      addAudit('CREATE', 'exam_result', `SCORE_${score}`);
+      showToast(`Exam submitted! Score: ${score} (${score >= 75 ? 'PASS' : 'RE-EXAM'})`, score >= 75 ? 'success' : 'error');
+      render();
+    }
+
+    function updateStudyStatus(id, st) {
+      const sp = state.studyPlan.find(x => x.id === id);
+      if (sp) { sp.status = st; addAudit('UPDATE', 'study_recommendation', id); showToast(`Study progress updated to ${st.replace('_', ' ')}`, 'success'); render(); }
+    }
+
+    /* ==========================================================================
+       SHARED PROFILE & INTERACTIVE SIGNATURE PAD
+       ========================================================================== */
+    function renderProfilePage() {
+      const u = state.currentUser;
+      return `
+        <div class="header-band">
+          <div class="header-inner">
+            <div>
+              <div class="header-kicker">Account / Profile</div>
+              <h1 class="header-title">Profile & Digital Signature</h1>
+              <p class="header-sub">Your Office 365 account and digital signature used on official GITC reports.</p>
+            </div>
+            <button class="btn btn-glass" onclick="logout()">Logout</button>
+          </div>
+        </div>
+        <main class="main-container">
+          <div class="grid-side-main">
+            <div class="card">
+              <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
+                <div class="avatar-circle" style="width:52px; height:52px; font-size:18px;">${u.initials}</div>
+                <div>
+                  <h3 style="margin:0;">${u.name}</h3>
+                  <span class="badge badge-navy" style="margin-top:4px;">${u.role}</span>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:12px; font-size:13.5px;">
+                <div><span class="label">Office 365 Email</span><strong>${u.email}</strong></div>
+                <div><span class="label">NIP</span><strong>${u.nip}</strong></div>
+                <div><span class="label">Title</span><strong>${u.title}</strong></div>
+                <div><span class="label">Account Status</span><span class="badge badge-success">ACTIVE</span></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <div>
+                  <h3 style="margin:0;">Digital Signature Pad</h3>
+                  <span style="font-size:12.5px; color:var(--ga-neutral-500);">Draw with mouse or touch, then click Save Signature.</span>
+                </div>
+                <span class="badge badge-success">Registered</span>
+              </div>
+              <canvas id="sig-canvas" class="sig-canvas" width="600" height="170"></canvas>
+              <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:12px;">
+                <button class="btn btn-sm btn-secondary" onclick="clearSigCanvas()">Clear</button>
+                <button class="btn btn-sm btn-primary" onclick="saveSigCanvas()">Save Signature</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function initSigCanvas() {
+      const canvas = document.getElementById('sig-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.strokeStyle = '#002561';
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      let drawing = false;
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: (clientX - rect.left) * (canvas.width / rect.width), y: (clientY - rect.top) * (canvas.height / rect.height) };
+      };
+
+      const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move = (e) => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const end = () => { drawing = false; };
+
+      canvas.onmousedown = start; canvas.onmousemove = move; window.onmouseup = end;
+      canvas.ontouchstart = start; canvas.ontouchmove = move; canvas.ontouchend = end;
+    }
+
+    function clearSigCanvas() {
+      const c = document.getElementById('sig-canvas');
+      if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    }
+
+    function saveSigCanvas() {
+      const c = document.getElementById('sig-canvas');
+      if (c) {
+        state.signatureDataUrl = c.toDataURL('image/png');
+        addAudit('UPDATE', 'user_account', 'DIGITAL_SIGNATURE');
+        showToast('Digital signature saved & updated on reports!', 'success');
+      }
+    }
+
+    /* ==========================================================================
+       SHARED OVERLAYS: NOTIFICATIONS, AI ASSISTANT, DRAWERS & MODALS
+       ========================================================================== */
+    function renderNotifications() {
+      if (!state.notifOpen) return '';
+      return `
+        <div class="notif-dropdown">
+          <div style="padding:14px 16px; border-bottom:1px solid var(--ga-surface-border); display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:14.5px;">Notifications</strong>
+            <button class="btn btn-xs btn-secondary" onclick="state.notifications.forEach(n=>n.read=true); render()">Mark all as read</button>
+          </div>
+          <div style="max-height:340px; overflow-y:auto;">
+            ${state.notifications.length === 0 ? `<div style="padding:28px; text-align:center; color:var(--ga-neutral-500); font-size:13px;">No notifications yet.</div>` : state.notifications.map(n => `
+              <div style="padding:12px 16px; border-bottom:1px solid #F1F5F9; background:${n.read ? '#fff' : '#F4F9FF'};">
+                <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+                  <span class="badge badge-info" style="font-size:10px;">${n.type}</span>
+                  <span style="font-size:11px; color:var(--ga-neutral-500);">${n.time}</span>
+                </div>
+                <strong style="font-size:13px; display:block;">${n.title}</strong>
+                <span style="font-size:12px; color:var(--ga-neutral-600);">${n.body}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAiDrawer() {
+      if (!state.aiDrawerOpen) return '';
+      const isInst = state.currentUser.role === 'INSTRUCTOR';
+      const prompts = isInst
+        ? ['Who was No-Show in FA-REC-24-07 this week?', "Change Dimas's attendance to Present", 'Show FAC risk for crew in other units']
+        : ['Which classes have not submitted reports this week?', 'Show FAC compliance trend per month', 'How many crew?'];
+
+      return `
+        <div class="overlay" onclick="if(event.target===this){state.aiDrawerOpen=false; render();}">
+          <div class="drawer">
+            <div class="drawer-header" style="background:linear-gradient(135deg,#002561,#0066B3); color:#fff;">
+              <div>
+                <div style="display:flex; align-items:center; gap:6px; font-weight:700;">${ICONS.sparkle} AI Assistant (UC-13)</div>
+                <span style="font-size:11.5px; color:var(--ga-dark-label);">Read-only · Scoped to ${state.currentUser.role.replace('_', ' ')}</span>
+              </div>
+              <button style="color:#fff;" onclick="state.aiDrawerOpen=false; render()">${ICONS.x}</button>
+            </div>
+            <div class="drawer-body" style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${prompts.map(p => `<button class="btn btn-xs btn-secondary" style="white-space:normal; text-align:left;" onclick="askAi('${p.replace(/'/g, "\\'")}')">${p}</button>`).join('')}
+              </div>
+
+              ${state.aiMessages.map(m => `
+                <div style="align-self:${m.from === 'user' ? 'flex-end' : 'flex-start'}; max-width:92%; background:${m.from === 'user' ? 'var(--ga-primary-600)' : 'var(--ga-page-tint)'}; color:${m.from === 'user' ? '#fff' : 'var(--ga-neutral-900)'}; padding:11px 14px; border-radius:16px; font-size:13px; border:${m.from === 'user' ? 'none' : '1px solid var(--ga-surface-border)'};">
+                  ${m.html}
+                </div>
+              `).join('')}
+            </div>
+            <div class="drawer-footer" style="background:#fff;">
+              <input id="ai-chat-input" class="input" placeholder="Ask in everyday language..." value="${state.aiInput}" oninput="state.aiInput=this.value" onkeydown="if(event.key==='Enter') askAi(state.aiInput)" />
+              <button class="btn btn-primary" onclick="askAi(document.getElementById('ai-chat-input').value)">${ICONS.send}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function askAi(text) {
+      const q = (text || '').trim();
+      if (!q) return;
+      state.aiInput = '';
+      state.aiMessages.push({ from: 'user', html: q });
+      const low = q.toLowerCase();
+      let ans = '';
+
+      if (low.includes('change') || low.includes('ubah')) {
+        ans = `<strong>Read-Only Guardrail (UC-13 Alt 2.1):</strong> I cannot modify training data directly. Please submit a Revision Request (UC-06) with evidence.<br/><button class="btn btn-xs btn-primary" style="margin-top:8px;" onclick="state.aiDrawerOpen=false; state.modal={type:'request_revision', payload:'TR004'}; render()">Open Revision Form</button>`;
+      } else if (low.includes('other units') && state.currentUser.role === 'INSTRUCTOR') {
+        ans = `<strong>RBAC Denied (UC-13 Alt 1.1):</strong> Outside your role's access. Instructors can only query enrolled class rosters.`;
+      } else if (low.includes('no-show')) {
+        ans = `<strong>1 trainee was No-Show in FA-REC-24-07:</strong><br/>• Dimas Pratama (NIP 199903112022) · 30 Nov<br/><span class="badge badge-info" style="margin-top:6px;">Source: attendance · synced 09:12</span><br/><button class="btn btn-xs btn-secondary" style="margin-top:8px;" onclick="downloadCSV('AI_NoShow_Export.csv',[['Trainee','NIP','Class'],['Dimas Pratama','199903112022','FA-REC-24-07']])">Export CSV</button>`;
+      } else if (low.includes('not submitted')) {
+        ans = `<strong>Classes with unsubmitted reports:</strong><br/>• FA-REC-24-07 (Rina Wulandari)<br/>• FA-INI-24-03 (Rina Wulandari)<br/><span class="badge badge-info" style="margin-top:6px;">Source: training_report · class_session</span>`;
+      } else if (low.includes('trend')) {
+        ans = `<strong>FAC Compliance rose from 86% (Jun) to 92.4% (Nov).</strong><div style="display:flex; gap:6px; align-items:flex-end; height:60px; margin:8px 0;">${[86, 88, 87, 90, 91, 92.4].map(v => `<div style="flex:1; background:#0066B3; height:${(v - 78) * 3.5}px; border-radius:4px;"></div>`).join('')}</div><span class="badge badge-info">Source: training_record · fac</span>`;
+      } else if (low.includes('how many crew')) {
+        ans = `<strong>Clarification needed (UC-13 Alt 1.2):</strong> Your question is ambiguous. Did you mean:<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"><button class="btn btn-xs btn-secondary" onclick="askAi('Show FAC compliance trend per month')">Crew at HIGH FAC risk</button><button class="btn btn-xs btn-secondary" onclick="askAi('Which classes have not submitted reports this week?')">Unsubmitted classes</button></div>`;
+      } else {
+        ans = `Found <strong>${state.records.length}</strong> records in Master Database matching your access scope. <span class="badge badge-info">Source: training_record</span>`;
+      }
+
+      state.aiMessages.push({ from: 'ai', html: ans });
+      addAudit('CREATE', 'ai_query_log', 'AI_ASK');
+      render();
+    }
+
+    function renderActiveDrawerOrModal() {
+      let html = '';
+
+      if (state.drawer) {
+        if (state.drawer.type === 'record_detail') {
+          const r = state.records.find(x => x.id === state.drawer.payload);
+          const hasPendingRev = r.revision && r.revision.status === 'PENDING';
+          html += `
+            <div class="overlay" onclick="if(event.target===this){state.drawer=null; render();}">
+              <div class="drawer">
+                <div class="drawer-header">
+                  <div><strong style="font-size:16px;">Record Detail</strong><div style="font-size:12px; color:var(--ga-neutral-500);">${r.batch} · ${r.material}</div></div>
+                  <button onclick="state.drawer=null; render()">${ICONS.x}</button>
+                </div>
+                <div class="drawer-body">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                    <div><strong style="font-size:16px; display:block;">${r.trainee}</strong><span style="font-size:12.5px; color:var(--ga-neutral-500);">NIP ${r.nip} · ${r.rank} · ${r.unit}</span></div>
+                    ${getStatusBadge(r.result)}
+                  </div>
+                  <div class="kpi-grid-3" style="margin-bottom:16px;">
+                    <div style="background:var(--ga-page-tint); padding:10px; border-radius:12px;"><span class="label">Attendance</span>${getStatusBadge(r.attendance)}</div>
+                    <div style="background:var(--ga-page-tint); padding:10px; border-radius:12px;"><span class="label">Score</span><strong>${r.score ?? '—'}</strong></div>
+                    <div style="background:var(--ga-page-tint); padding:10px; border-radius:12px;"><span class="label">Validation</span>${getStatusBadge(r.validation)}</div>
+                  </div>
+
+                  ${r.revision ? `
+                    <div style="border:1px solid #F1B4A2; background:var(--ga-warning-050); border-radius:14px; padding:14px; margin-bottom:16px;">
+                      <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                        <strong style="font-size:13.5px;">Revision Request</strong>
+                        ${getStatusBadge(r.revision.status)}
+                      </div>
+                      <div style="font-size:13px; margin-bottom:6px;"><strong>${r.revision.field}:</strong> ${r.revision.oldVal} → <strong>${r.revision.newVal}</strong></div>
+                      <div style="font-size:12.5px; color:var(--ga-neutral-600); margin-bottom:10px;">Reason: ${r.revision.reason}<br/>Evidence: ${r.revision.evidence}</div>
+                      ${hasPendingRev ? `
+                        <div style="display:flex; gap:8px;">
+                          <button class="btn btn-sm btn-secondary" style="flex:1;" onclick="decideRevision('${r.id}','REJECTED')">Reject</button>
+                          <button class="btn btn-sm btn-primary" style="flex:1;" onclick="decideRevision('${r.id}','APPROVED')">Approve Revision</button>
+                        </div>
+                      ` : ''}
+                    </div>
+                  ` : ''}
+                  ${hasPendingRev ? `<p style="font-size:12px; color:var(--ga-error-500);">Note: Approve or reject the pending revision before marking this record as Valid (UC-07 Alt 2.1).</p>` : ''}
+                </div>
+                <div class="drawer-footer">
+                  <button class="btn btn-sm btn-danger-soft" onclick="state.modal={type:'return_report', payload:'${r.batch}'}; render()">Return to Instructor</button>
+                  <button class="btn btn-sm btn-primary" ${hasPendingRev ? 'disabled' : ''} onclick="markRecordValid('${r.id}')">Mark as Valid</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (state.drawer.type === 'incomplete_detail') {
+          const c = state.mandatoryCrew.find(x => x.id === state.drawer.payload);
+          html += `
+            <div class="overlay" onclick="if(event.target===this){state.drawer=null; render();}">
+              <div class="drawer">
+                <div class="drawer-header">
+                  <strong>Incomplete Training Detail</strong>
+                  <button onclick="state.drawer=null; render()">${ICONS.x}</button>
+                </div>
+                <div class="drawer-body">
+                  <h3 style="margin:0 0 4px;">${c.name}</h3>
+                  <p style="margin:0 0 16px; font-size:13px; color:var(--ga-neutral-500);">${c.rank} · ${c.unit} · ${c.done}/${c.total} Complete</p>
+                  <strong class="label">Missing Mandatory Subjects</strong>
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    ${c.missing.map(m => `
+                      <div style="border:1px solid var(--ga-surface-border); border-radius:12px; padding:12px;">
+                        <strong style="display:block; font-size:14px;">${m.subject}</strong>
+                        <span style="font-size:12px; color:var(--ga-error-500); display:block;">Due: ${m.due}</span>
+                        <span style="font-size:12px; color:var(--ga-primary-600);">Nearest class: ${m.nearestClass}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+                <div class="drawer-footer">
+                  <button class="btn btn-primary" onclick="sendMandatoryReminder('${c.id}')">Send Reminder to Trainee & Cabin Planning</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (state.drawer.type === 'ai_findings') {
+          html += `
+            <div class="overlay" onclick="if(event.target===this){state.drawer=null; render();}">
+              <div class="drawer">
+                <div class="drawer-header">
+                  <strong>${ICONS.sparkle} AI Findings (UC-08)</strong>
+                  <button onclick="state.drawer=null; render()">${ICONS.x}</button>
+                </div>
+                <div class="drawer-body" style="display:flex; flex-direction:column; gap:12px;">
+                  ${state.aiFindings.map(a => `
+                    <div style="border:1px solid var(--ga-surface-border); border-radius:14px; padding:14px;">
+                      <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                        <strong>${a.title}</strong>${getStatusBadge(a.status)}
+                      </div>
+                      <p style="font-size:12.5px; color:var(--ga-neutral-600); margin:0 0 8px;">${a.reason} (${a.confidence}% confidence)</p>
+                      <div style="display:flex; gap:8px;">
+                        <button class="btn btn-xs btn-secondary" onclick="setAiFindingStatus('${a.id}','REJECTED')">Reject</button>
+                        <button class="btn btn-xs btn-primary" onclick="setAiFindingStatus('${a.id}','CONFIRMED')">Confirm</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      if (state.modal) {
+        if (state.modal.type === 'request_revision') {
+          const r = state.records.find(x => x.id === state.modal.payload);
+          html += `
+            <div class="overlay overlay-center" onclick="if(event.target===this){state.modal=null; render();}">
+              <div class="modal">
+                <div class="drawer-header"><strong>Request Revision (UC-06) — ${r.trainee}</strong><button onclick="state.modal=null; render()">${ICONS.x}</button></div>
+                <div class="drawer-body" style="display:flex; flex-direction:column; gap:12px;">
+                  <div><label class="label">Field to Change</label><select id="rev-field" class="select"><option value="attendance_status">attendance_status</option><option value="score">score</option></select></div>
+                  <div class="grid-2">
+                    <div><label class="label">Old Value (Read-Only)</label><input class="input" value="${r.attendance} / ${r.score ?? '—'}" disabled /></div>
+                    <div><label class="label">New Value *</label><input id="rev-new" class="input" placeholder="e.g. PRESENT or 80" /></div>
+                  </div>
+                  <div><label class="label">Reason *</label><textarea id="rev-reason" class="textarea" rows="3" placeholder="Explain why this correction is required..."></textarea></div>
+                  <div><label class="label">Supporting Evidence Note / File Ref *</label><input id="rev-ev" class="input" placeholder="e.g. signed-attendance-sheet.pdf" /></div>
+                </div>
+                <div class="drawer-footer">
+                  <button class="btn btn-sm btn-secondary" onclick="state.modal=null; render()">Cancel</button>
+                  <button class="btn btn-sm btn-primary" onclick="submitRevision('${r.id}')">Submit Revision</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (state.modal.type === 'close_attendance') {
+          html += `
+            <div class="overlay overlay-center" onclick="if(event.target===this){state.modal=null; render();}">
+              <div class="modal" style="max-width:420px;">
+                <div class="drawer-header"><strong>Close Attendance?</strong><button onclick="state.modal=null; render()">${ICONS.x}</button></div>
+                <div class="drawer-body">
+                  <p style="margin-top:0; font-size:13.5px; color:var(--ga-neutral-600);">Trainees who have not scanned will be marked <strong>No-Show</strong> and the QR code will be deactivated.</p>
+                  <div class="grid-2">
+                    <div style="background:var(--ga-success-050); padding:12px; border-radius:12px; text-align:center;"><strong style="font-size:22px; color:var(--ga-success-600);">${state.sessions[0].scanned}</strong><div style="font-size:12px;">Present</div></div>
+                    <div style="background:var(--ga-error-050); padding:12px; border-radius:12px; text-align:center;"><strong style="font-size:22px; color:var(--ga-error-500);">${30 - state.sessions[0].scanned}</strong><div style="font-size:12px;">Absent → No-Show</div></div>
+                  </div>
+                </div>
+                <div class="drawer-footer">
+                  <button class="btn btn-sm btn-secondary" onclick="state.modal=null; render()">Cancel</button>
+                  <button class="btn btn-sm btn-danger" onclick="state.qrClosed=true; state.modal=null; addAudit('UPDATE','attendance_qr','REVOKED'); showToast('Attendance closed & saved to database','success'); render()">Close Attendance</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (state.modal.type === 'open_exam') {
+          html += `
+            <div class="overlay overlay-center" onclick="if(event.target===this){state.modal=null; render();}">
+              <div class="modal" style="max-width:460px;">
+                <div class="drawer-header"><strong>Configure & Open Online Exam</strong><button onclick="state.modal=null; render()">${ICONS.x}</button></div>
+                <div class="drawer-body" style="display:flex; flex-direction:column; gap:12px;">
+                  <div><label class="label">Exam Type</label><select class="select"><option>POST_TEST</option><option>PRE_TEST</option><option>RE_EXAM</option></select></div>
+                  <div class="grid-2">
+                    <div><label class="label">Duration (minutes)</label><input class="input" type="number" value="60" /></div>
+                    <div><label class="label">Passing Score</label><input class="input" value="75 (from material)" disabled /></div>
+                  </div>
+                  <div style="background:var(--ga-info-050); padding:10px 12px; border-radius:10px; font-size:12.5px; color:var(--ga-brand-navy);">Only trainees with recorded attendance can start this exam (UC-15).</div>
+                </div>
+                <div class="drawer-footer">
+                  <button class="btn btn-sm btn-secondary" onclick="state.modal=null; render()">Cancel</button>
+                  <button class="btn btn-sm btn-primary" onclick="state.examOpen=true; state.modal=null; showToast('Online Exam opened for eligible trainees','success'); render()">Open Exam Now</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (state.modal.type === 'return_report') {
+          html += `
+            <div class="overlay overlay-center" onclick="if(event.target===this){state.modal=null; render();}">
+              <div class="modal" style="max-width:440px;">
+                <div class="drawer-header"><strong>Return Report to Instructor</strong><button onclick="state.modal=null; render()">${ICONS.x}</button></div>
+                <div class="drawer-body">
+                  <label class="label">Note for Instructor *</label>
+                  <textarea id="return-note" class="textarea" rows="3" placeholder="Specify what needs to be re-checked..."></textarea>
+                </div>
+                <div class="drawer-footer">
+                  <button class="btn btn-sm btn-secondary" onclick="state.modal=null; render()">Cancel</button>
+                  <button class="btn btn-sm btn-danger" onclick="confirmReturnReport('${state.modal.payload}')">Return Report</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      return html;
+    }
+
+    function submitRevision(recId) {
+      const field = document.getElementById('rev-field').value;
+      const newVal = document.getElementById('rev-new').value.trim();
+      const reason = document.getElementById('rev-reason').value.trim();
+      const ev = document.getElementById('rev-ev').value.trim();
+      if (!newVal || !reason || !ev) {
+        showToast('Revision rejected: New value, reason, and evidence are required (UC-06 Alt 2.1)', 'error');
+        return;
+      }
+      const r = state.records.find(x => x.id === recId);
+      if (r) {
+        r.revision = { id: 'REV' + Math.floor(Math.random() * 90 + 10), field, oldVal: field === 'score' ? (r.score ?? '—') : r.attendance, newVal, reason, evidence: ev, status: 'PENDING', time: 'Just now' };
+        addAudit('CREATE', 'revision_request', r.revision.id);
+        state.modal = null;
+        showToast('Revision submitted! Pending Head Division approval.', 'success');
+        render();
+      }
+    }
+
+    function decideRevision(recId, decision) {
+      const r = state.records.find(x => x.id === recId);
+      if (r && r.revision) {
+        r.revision.status = decision;
+        if (decision === 'APPROVED') {
+          if (r.revision.field === 'attendance_status') { r.attendance = r.revision.newVal.toUpperCase(); r.flag = null; }
+          if (r.revision.field === 'score') { r.score = Number(r.revision.newVal); r.result = r.score >= 75 ? 'PASS' : 'RE_EXAM'; r.flag = r.score >= 75 ? null : 'Score below 75'; }
+        }
+        addAudit('UPDATE', 'revision_request', `${r.revision.id}_${decision}`);
+        showToast(`Revision ${decision.toLowerCase()}!`, 'success');
+        render();
+      }
+    }
+
+    function markRecordValid(recId) {
+      const r = state.records.find(x => x.id === recId);
+      if (r) {
+        r.validation = 'VALIDATED';
+        addAudit('UPDATE', 'training_record', recId);
+        state.drawer = null;
+        showToast(`${r.trainee}'s record marked as VALIDATED!`, 'success');
+        render();
+      }
+    }
+
+    function confirmReturnReport(batch) {
+      const note = document.getElementById('return-note').value.trim();
+      if (!note) { showToast('Please enter a return note for the instructor', 'error'); return; }
+      const rep = state.instructorReports.find(x => x.batch === batch);
+      if (rep) { rep.status = 'RETURNED'; rep.note = note; }
+      state.modal = null;
+      state.drawer = null;
+      addAudit('UPDATE', 'training_report', `${batch}_RETURNED`);
+      showToast(`Report ${batch} returned to instructor with note`, 'success');
+      render();
+    }
+
+    function sendMandatoryReminder(crewId) {
+      const c = state.mandatoryCrew.find(x => x.id === crewId);
+      if (c) {
+        c.reminded = true;
+        state.drawer = null;
+        addAudit('CREATE', 'notification', crewId);
+        showToast(`Reminder sent to ${c.name} & Cabin Planning Assignment`, 'success');
+        render();
+      }
+    }
+
+    /* ==========================================================================
+       MAIN RENDER LOOP
+       ========================================================================== */
+    function currentRoute() {
+      const u = state.currentUser;
+      if (!u) return '#/login';
+      if (u.role === 'INSTRUCTOR') {
+        const v = state.instructorView;
+        const sub = v === 'schedule' ? '/' + state.instructorScheduleTab : v === 'attendance' ? '/' + state.instructorAttTab : '';
+        return '#/instructor/' + v + sub + (state.instructorMode === 'tablet' ? '?mode=tablet' : '');
+      }
+      if (u.role === 'HEAD_DIVISION') {
+        const v = state.headView;
+        const sub = v === 'records' ? '/' + state.headRecordsTab : v === 'compliance' ? '/' + state.headComplianceTab
+          : v === 'reports' ? '/' + state.headReportsTab
+          : v === 'master' ? '/' + state.headMasterView + (state.headMasterView === 'master_data' ? '/' + state.headMasterDataTab : '') : '';
+        return '#/head/' + v + sub;
+      }
+      return '#/trainee/' + state.traineeView;
+    }
+    function syncRoute() {
+      const r = currentRoute();
+      if (location.hash !== r) history.pushState(null, '', r);
+    }
+
+    function render() {
+      syncRoute();
+      const root = document.getElementById('app');
+      if (!state.currentUser) {
+        root.innerHTML = renderLogin();
+        return;
+      }
+
+      let content = '';
+      if (state.currentUser.role === 'INSTRUCTOR') content = renderInstructor();
+      else if (state.currentUser.role === 'HEAD_DIVISION') content = renderHeadDivision();
+      else content = renderTraineeMobile();
+
+      root.innerHTML = `
+        ${renderNavbar()}
+        ${content}
+        ${renderNotifications()}
+        ${renderAiDrawer()}
+        ${renderActiveDrawerOrModal()}
+      `;
+
+      if ((state.currentUser.role === 'INSTRUCTOR' && state.instructorView === 'profile') ||
+          (state.currentUser.role === 'HEAD_DIVISION' && state.headView === 'profile')) {
+        initSigCanvas();
+      }
+    }
+
+    window.onload = function () {
+      render();
+    };
+  </script>
+</body>
+</html>
