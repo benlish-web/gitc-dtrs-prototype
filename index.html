@@ -921,7 +921,7 @@
       },
       'budi.santoso@garuda-indonesia.com': {
         role: 'HEAD_DIVISION', name: 'Budi Santoso', shortName: 'Budi', initials: 'BS',
-        email: 'budi.santoso@garuda-indonesia.com', nip: '197803112002', title: 'FA Training Head Division'
+        email: 'budi.santoso@garuda-indonesia.com', nip: '197803112002', title: 'FA Training Div Head'
       },
       'eko.saputra@garuda-indonesia.com': {
         role: 'TRAINEE', name: 'Eko Saputra', shortName: 'Eko', initials: 'ES',
@@ -957,6 +957,7 @@
       valSelectedIds: [],
       facRiskFilter: 'ALL',
       selectedFacRiskId: 'FR01',
+      facImportedAt: '30 Nov 2026 · 07:30',
       masterSearch: '',
       masterFilterClass: 'ALL',
 
@@ -978,6 +979,10 @@
       qrToken: 'GITC-SEP-2407-88A9F2',
       qrClosed: false,
       examOpen: true,
+      examQrToken: 'GITC-SEP-EXAM-5K2Q7D',
+      examCheckins: 26,
+      traineeExamCheckedIn: false,
+      traineeScanMode: 'attendance',
 
       // Digital Signature
       signatureSaved: true,
@@ -1000,9 +1005,12 @@
         { id: 'TR002', batch: 'FA-REC-24-07', material: 'Safety & Emergency Procedures', instructor: 'Rina Wulandari', trainee: 'Bagus Hidayat', nip: '199705142020', rank: 'FA', unit: 'Base CGK', attendance: 'PRESENT', scanTime: '08:10', score: 91, result: 'PASS', flag: null, validation: 'PENDING', revision: null },
         { id: 'TR003', batch: 'FA-REC-24-07', material: 'Safety & Emergency Procedures', instructor: 'Rina Wulandari', trainee: 'Citra Maharani', nip: '199912012022', rank: 'FA', unit: 'Base DPS', attendance: 'LATE', scanTime: '08:24', score: 79, result: 'PASS', flag: null, validation: 'PENDING', revision: null },
         { id: 'TR004', batch: 'FA-REC-24-07', material: 'Safety & Emergency Procedures', instructor: 'Rina Wulandari', trainee: 'Dimas Pratama', nip: '199903112022', rank: 'FA', unit: 'Base CGK', attendance: 'NO_SHOW', scanTime: '—', score: null, result: 'NO_SHOW', flag: 'No attendance scan', validation: 'PENDING', revision: { id: 'REV01', field: 'attendance_status', oldVal: 'NO_SHOW', newVal: 'PRESENT', reason: 'Trainee attended physically; phone battery died during QR window.', evidence: 'attendance-sheet-30nov.pdf', status: 'PENDING', time: '10:20' } },
-        { id: 'TR005', batch: 'FA-REC-24-07', material: 'Safety & Emergency Procedures', instructor: 'Rina Wulandari', trainee: 'Eko Saputra', nip: '199808302021', rank: 'Purser', unit: 'Base DPS', attendance: 'PRESENT', scanTime: '08:09', score: 62, result: 'RE_EXAM', flag: 'Score below 75', validation: 'PENDING', revision: null },
+        { id: 'TR005', batch: 'FA-REC-24-07', material: 'Safety & Emergency Procedures', instructor: 'Rina Wulandari', trainee: 'Eko Saputra', nip: '199808302021', rank: 'Purser', unit: 'Base DPS', attendance: 'PRESENT', scanTime: '08:09', score: 62, result: 'RE_EXAM', flag: 'Score below 75', validation: 'PENDING', revision: null, reExams: [], escalation: null },
         { id: 'TR006', batch: 'FA-INI-24-03', material: 'Dangerous Goods Regulations', instructor: 'Hendra Kusuma', trainee: 'Nadia Putri', nip: '199904152021', rank: 'FA', unit: 'Base CGK', attendance: 'PRESENT', scanTime: '08:04', score: 94, result: 'PASS', flag: null, validation: 'VALIDATED', revision: null },
-        { id: 'TR007', batch: 'FA-REC-24-05', material: 'First Aid & Aviation Medicine', instructor: 'Rina Wulandari', trainee: 'Tari Wulan', nip: '199707082020', rank: 'SFA', unit: 'Base CGK', attendance: 'PRESENT', scanTime: '08:02', score: 84, result: 'PASS', flag: null, validation: 'VALIDATED', revision: null }
+        { id: 'TR007', batch: 'FA-REC-24-05', material: 'First Aid & Aviation Medicine', instructor: 'Rina Wulandari', trainee: 'Tari Wulan', nip: '199707082020', rank: 'SFA', unit: 'Base CGK', attendance: 'PRESENT', scanTime: '08:02', score: 84, result: 'PASS', flag: null, validation: 'VALIDATED', revision: null },
+        { id: 'TR008', batch: 'FA-REC-24-05', material: 'First Aid & Aviation Medicine', instructor: 'Rina Wulandari', trainee: 'Fajar Nugroho', nip: '199610052019', rank: 'FA', unit: 'Base CGK', attendance: 'PRESENT', scanTime: '08:05', score: 58, result: 'RE_EXAM', flag: 'Re-exam #2 failed (70)', validation: 'PENDING', revision: null,
+          reExams: [{ no: 1, score: 64, date: '27 Nov 2026' }, { no: 2, score: 70, date: '28 Nov 2026' }],
+          escalation: { id: 'ESC01', status: 'REPORTED_TO_DIV_HEAD', reportedBy: 'Rina Wulandari', reportedAt: '28 Nov 2026 · 15:20', note: 'Still below 75 after 2 re-exams (CPR & AED topics).', paAt: null, coachingDate: null, reinforcementDate: null } }
       ],
 
       aiFindings: [
@@ -1018,11 +1026,11 @@
       ],
 
       facRisks: [
-        { id: 'FR01', name: 'Lina Marlina', rank: 'SFA', unit: 'Base DPS', score: 91, level: 'HIGH', expiry: '12 Dec 2026', forward: 'NOT_SENT', reasons: ['FAC expires in 12 days (below 30-day threshold)', '2 mandatory subjects still Incomplete', 'High flight schedule density in December'], recommended: ['FA-REC-24-09 · Dangerous Goods (4 Dec 2026 · 4 seats left)', 'FA-REC-24-11 · Aviation Security (8 Dec 2026 · 6 seats left)'] },
-        { id: 'FR02', name: 'Dimas Pratama', rank: 'FA', unit: 'Base CGK', score: 84, level: 'HIGH', expiry: '30 Dec 2026', forward: 'SENT', reasons: ['Recorded No-Show on SEP Recurrent (30 Nov)', 'FAC expires within 30 days'], recommended: ['FA-REC-24-09 · SEP Recurrent (4 Dec 2026 · 4 seats left)'] },
-        { id: 'FR03', name: 'Eko Saputra', rank: 'Purser', unit: 'Base DPS', score: 66, level: 'MEDIUM', expiry: '14 Jan 2027', forward: 'NOT_SENT', reasons: ['Re-Exam required for Safety & Emergency Procedures (Score 62)', 'Pending remedial completion'], recommended: ['FA-REC-24-10 · SEP Re-Exam (6 Dec 2026 · 10 seats left)'] },
-        { id: 'FR04', name: 'Tari Wulan', rank: 'SFA', unit: 'Base CGK', score: 18, level: 'LOW', expiry: '20 Jul 2027', forward: 'NOT_SENT', reasons: ['All 5 mandatory trainings Complete', 'No Re-Exam or No-Show history'], recommended: [] },
-        { id: 'FR05', name: 'Bima Arya', rank: 'FA', unit: 'Base CGK', score: null, level: 'NOT_AVAILABLE', expiry: '05 Mar 2027', forward: 'NOT_SENT', reasons: ['Insufficient historical training data for AI scoring (new joiner). Displaying due date only.'], recommended: [] }
+        { id: 'FR01', name: 'Lina Marlina', rank: 'SFA', unit: 'Base DPS', score: 91, level: 'HIGH', expiry: '12 Dec 2026', followUp: 'OPEN', reasons: ['FAC expires in 12 days (below 30-day threshold)', '2 mandatory subjects still Incomplete', 'High flight schedule density in December'], recommended: ['FA-REC-24-09 · Dangerous Goods (4 Dec 2026 · 4 seats left)', 'FA-REC-24-11 · Aviation Security (8 Dec 2026 · 6 seats left)'] },
+        { id: 'FR02', name: 'Dimas Pratama', rank: 'FA', unit: 'Base CGK', score: 84, level: 'HIGH', expiry: '30 Dec 2026', followUp: 'FOLLOWED_UP', reasons: ['Recorded No-Show on SEP Recurrent (30 Nov)', 'FAC expires within 30 days'], recommended: ['FA-REC-24-09 · SEP Recurrent (4 Dec 2026 · 4 seats left)'] },
+        { id: 'FR03', name: 'Eko Saputra', rank: 'Purser', unit: 'Base DPS', score: 66, level: 'MEDIUM', expiry: '14 Jan 2027', followUp: 'OPEN', reasons: ['Failed SEP exam (Score 62) — re-exam handled directly by the instructor', 'Pending remedial completion'], recommended: [] },
+        { id: 'FR04', name: 'Tari Wulan', rank: 'SFA', unit: 'Base CGK', score: 18, level: 'LOW', expiry: '20 Jul 2027', followUp: 'OPEN', reasons: ['All 5 mandatory trainings Complete', 'No Re-Exam or No-Show history'], recommended: [] },
+        { id: 'FR05', name: 'Bima Arya', rank: 'FA', unit: 'Base CGK', score: null, level: 'NOT_AVAILABLE', expiry: '05 Mar 2027', followUp: 'OPEN', reasons: ['Insufficient historical training data for AI scoring (new joiner). Displaying due date only.'], recommended: [] }
       ],
 
       instructorReports: [
@@ -1037,7 +1045,7 @@
       ],
 
       notifications: [
-        { id: 'N1', type: 'VALIDATION', title: 'Report returned by Head Division', body: 'FA-REC-24-05 · "Re-check score for 2 trainees"', time: '1h ago', read: false },
+        { id: 'N1', type: 'VALIDATION', title: 'Report returned by Div Head', body: 'FA-REC-24-05 · "Re-check score for 2 trainees"', time: '1h ago', read: false },
         { id: 'N2', type: 'AI_FINDING', title: 'AI found 2 possible anomalies', body: 'Proxy attendance suspected in FA-REC-24-07', time: '2h ago', read: false },
         { id: 'N3', type: 'FAC_EXPIRY', title: '12 crew FAC expiring in 30 days', body: 'Open Compliance to review priority scheduling', time: '1d ago', read: false },
         { id: 'N4', type: 'SYSTEM', title: 'Master Record Auto-Sync completed', body: 'sync_log: SUCCESS · 06:00 WIB', time: '1d ago', read: true }
@@ -1058,9 +1066,9 @@
       ],
 
       syncLogs: [
-        { id: 'SL004', source: 'Cabin Planning Assignment', status: 'SUCCESS', started: '30 Nov 2026 · 06:00', finished: '30 Nov 2026 · 06:01', items: '248 roster rows synced' },
+        { id: 'SL004', source: 'Planning & Assignment (roster file import)', status: 'SUCCESS', started: '30 Nov 2026 · 06:00', finished: '30 Nov 2026 · 06:01', items: '248 roster rows synced' },
         { id: 'SL003', source: 'DTRS Online Exam Engine', status: 'SUCCESS', started: '30 Nov 2026 · 09:55', finished: '30 Nov 2026 · 09:55', items: '28 exam results merged' },
-        { id: 'SL002', source: 'Cabin Planning Assignment', status: 'PARTIAL', started: '29 Nov 2026 · 06:00', finished: '29 Nov 2026 · 06:02', items: '1 duplicate enrollment skipped' }
+        { id: 'SL002', source: 'Planning & Assignment (roster file import)', status: 'PARTIAL', started: '29 Nov 2026 · 06:00', finished: '29 Nov 2026 · 06:02', items: '1 duplicate enrollment skipped' }
       ],
 
       auditLogs: [
@@ -1158,6 +1166,11 @@
         CONFIRMED: ['badge-success', 'CONFIRMED'],
         REJECTED: ['badge-neutral', 'REJECTED'],
         NEW: ['badge-neutral', 'New'],
+        REPORTED_TO_DIV_HEAD: ['badge-error', 'Reported to Div Head'],
+        REPORTED_TO_PA: ['badge-warning', 'Reported to Planning & Assignment'],
+        COACHING_SCHEDULED: ['badge-info', 'Coaching Scheduled'],
+        REINFORCEMENT_SCHEDULED: ['badge-success', 'Reinforcement Scheduled'],
+        CHECKED_IN: ['badge-success', 'Checked in'],
         IN_PROGRESS: ['badge-info', 'In Progress']
       };
       const [cls, label] = map[val] || ['badge-neutral', val];
@@ -1174,7 +1187,7 @@
         render(); return;
       }
       if (clean === 'sari.m@garuda-indonesia.com') {
-        state.loginError = { title: 'Account inactive', msg: 'This account is INACTIVE (account_status). Please contact FA Training Head Division.' };
+        state.loginError = { title: 'Account inactive', msg: 'This account is INACTIVE (account_status). Please contact FA Training Div Head.' };
         render(); return;
       }
       const user = DEMO_USERS[clean];
@@ -1188,7 +1201,7 @@
       state.aiDrawerOpen = false;
       state.aiMessages = [];
       addAudit('LOGIN', 'user_account', user.nip);
-      showToast(`Signed in as ${user.name} (${user.role.replace('_', ' ')})`, 'success');
+      showToast(`Signed in as ${user.name} (${{INSTRUCTOR:'Instructor',HEAD_DIVISION:'FA Training Div Head',TRAINEE:'Trainee'}[user.role]})`, 'success');
       render();
     }
 
@@ -1288,7 +1301,7 @@
               <div class="demo-login-title">Quick Demo Login (1-Click Role Entry)</div>
               <div class="demo-pills" style="margin-bottom:12px;">
                 <button class="btn btn-sm btn-primary" onclick="loginAs('rina.wulandari@garuda-indonesia.com')">Instructor (Rina)</button>
-                <button class="btn btn-sm btn-ai" onclick="loginAs('budi.santoso@garuda-indonesia.com')">Head Division (Budi)</button>
+                <button class="btn btn-sm btn-ai" onclick="loginAs('budi.santoso@garuda-indonesia.com')">Div Head (Budi)</button>
                 <button class="btn btn-sm btn-success" onclick="loginAs('eko.saputra@garuda-indonesia.com')">Trainee Mobile (Eko)</button>
               </div>
               <div class="demo-login-title" style="color:var(--ga-dark-muted); margin-top:8px;">Test UC-01 Error States</div>
@@ -1349,7 +1362,7 @@
           <div class="nav-actions">
             <div class="role-switcher" title="Switch role while keeping live data">
               <button class="role-pill ${u.role === 'INSTRUCTOR' ? 'active' : ''}" onclick="switchRole('INSTRUCTOR')">Instructor</button>
-              <button class="role-pill ${u.role === 'HEAD_DIVISION' ? 'active' : ''}" onclick="switchRole('HEAD_DIVISION')">Head Div</button>
+              <button class="role-pill ${u.role === 'HEAD_DIVISION' ? 'active' : ''}" onclick="switchRole('HEAD_DIVISION')">Div Head</button>
               <button class="role-pill ${u.role === 'TRAINEE' ? 'active' : ''}" onclick="switchRole('TRAINEE')">Trainee</button>
             </div>
 
@@ -1514,7 +1527,7 @@
               <div>
                 <div class="header-kicker">Training Schedule · UC-02 Smart Filtering</div>
                 <h1 class="header-title">Training Schedule</h1>
-                <p class="header-sub">Zero-sorting process synced from Cabin Planning Assignment.</p>
+                <p class="header-sub">Class roster imported from the Planning &amp; Assignment roster file.</p>
               </div>
               <div class="subtabs" style="margin:0; background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.2);">
                 <button class="subtab ${state.instructorScheduleTab === 'list' ? 'active' : ''}" style="${state.instructorScheduleTab !== 'list' ? 'color:#fff' : ''}" onclick="state.instructorScheduleTab='list'; render()">List</button>
@@ -1609,7 +1622,7 @@
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
                 <div>
                   <h3 style="margin:0; font-size:17px;">Participant Roster — ${sel.batch} · ${sel.material}</h3>
-                  <span style="font-size:12.5px; color:var(--ga-neutral-500);">Synced from Cabin Planning Assignment · 06:00 today</span>
+                  <span style="font-size:12.5px; color:var(--ga-neutral-500);">Imported from Planning &amp; Assignment roster · 06:00 today</span>
                 </div>
                 <button class="btn btn-sm btn-primary" onclick="state.instructorView='attendance'; state.instructorAttTab='qr'; render()">Show QR Attendance</button>
               </div>
@@ -1716,10 +1729,11 @@
                   <strong>SEP Final Exam</strong>
                   <span class="badge ${state.examOpen ? 'badge-success' : 'badge-neutral'}">${state.examOpen ? 'OPEN' : 'CLOSED'}</span>
                 </div>
-                <span style="font-size:12.5px; color:var(--ga-neutral-500);">60 min · Passing score 75 · Direct-to-Database Result Generation</span>
+                <span style="font-size:12.5px; color:var(--ga-neutral-500);">Today 14:00–15:00 · 60 min · Passing score 75 · Exam check-in: ${state.examCheckins} / 28 present trainees</span>
               </div>
               <div style="display:flex; gap:10px;">
-                <button class="btn btn-sm btn-primary" onclick="state.modal={type:'open_exam'}; render()">Configure / Open Exam</button>
+                <button class="btn btn-sm btn-primary" onclick="state.modal={type:'exam_qr'}; render()">${ICONS.qr} Show QR Test</button>
+                <button class="btn btn-sm btn-secondary" onclick="state.modal={type:'open_exam'}; render()">Configure Exam</button>
                 <button class="btn btn-sm btn-secondary" onclick="state.examOpen=!state.examOpen; showToast(state.examOpen?'Exam opened':'Exam closed'); render()">${state.examOpen ? 'Close Exam' : 'Re-open Exam'}</button>
               </div>
             </div>
@@ -1741,11 +1755,16 @@
                       <tr class="${r.flag ? 'row-flagged' : ''}">
                         <td><strong>${r.trainee}</strong><br/><span style="font-size:12px; color:var(--ga-neutral-500);">NIP ${r.nip} · ${r.rank}</span></td>
                         <td>${getStatusBadge(r.attendance)}</td>
-                        <td><strong style="color:${r.score !== null && r.score < 75 ? 'var(--ga-error-500)' : 'inherit'};">${r.score ?? '—'}</strong></td>
+                        <td><strong style="color:${r.score !== null && r.score < 75 ? 'var(--ga-error-500)' : 'inherit'};">${r.score ?? '—'}</strong>${(r.reExams || []).length ? `<br/><span style="font-size:11.5px; color:var(--ga-neutral-500);">Re-exam: ${r.reExams.map(x => x.score).join(' → ')}</span>` : ''}</td>
                         <td>${getStatusBadge(r.result)}</td>
                         <td style="font-size:12.5px; color:${r.flag ? 'var(--ga-error-500)' : 'var(--ga-neutral-500)'};">${r.flag || '—'}${r.revision ? `<br/><span class="badge badge-warning">Revision ${r.revision.status}</span>` : ''}</td>
                         <td>
-                          <button class="btn btn-xs btn-secondary" onclick="state.modal={type:'request_revision', payload:'${r.id}'}; render()">Request Revision</button>
+                          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                            ${r.result === 'RE_EXAM' && !r.escalation ? `<button class="btn btn-xs btn-primary" onclick="state.modal={type:'reexam', payload:'${r.id}'}; render()">Record Re-Exam${(r.reExams || []).length ? ' #' + ((r.reExams || []).length + 1) : ''}</button>` : ''}
+                            ${r.result === 'RE_EXAM' && !r.escalation && (r.reExams || []).length ? `<button class="btn btn-xs btn-danger" onclick="state.modal={type:'escalate', payload:'${r.id}'}; render()">Report to Div Head</button>` : ''}
+                            ${r.escalation ? getStatusBadge(r.escalation.status) : ''}
+                            <button class="btn btn-xs btn-secondary" onclick="state.modal={type:'request_revision', payload:'${r.id}'}; render()">Request Revision</button>
+                          </div>
                         </td>
                       </tr>
                     `).join('')}
@@ -1792,10 +1811,10 @@
           <div class="card" style="max-width:560px; margin:0 auto; text-align:center; padding:40px 28px;">
             <div style="width:56px; height:56px; border-radius:50%; background:var(--ga-success-050); color:var(--ga-success-600); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">${ICONS.check}</div>
             <h2 style="margin:0 0 8px;">Report Submitted & Auto-Synced</h2>
-            <p style="color:var(--ga-neutral-600); font-size:14px; margin:0 0 20px;">FA-REC-24-07 · Safety & Emergency Procedures has been digitally signed, archived (v1), and auto-merged to FA Training Head Division's Master Database.</p>
+            <p style="color:var(--ga-neutral-600); font-size:14px; margin:0 0 20px;">FA-REC-24-07 · Safety & Emergency Procedures has been digitally signed, archived (v1), and auto-merged to FA Training Div Head's Master Database.</p>
             <div style="display:flex; justify-content:center; gap:10px;">
               <button class="btn btn-secondary" onclick="state.instructorView='reports'; render()">View Report History</button>
-              <button class="btn btn-primary" onclick="switchRole('HEAD_DIVISION')">Verify as Head Division</button>
+              <button class="btn btn-primary" onclick="switchRole('HEAD_DIVISION')">Verify as Div Head</button>
             </div>
           </div>
         ` : `
@@ -1856,7 +1875,7 @@
               <div>
                 <div class="header-kicker">Reports History</div>
                 <h1 class="header-title">Submitted Training Reports</h1>
-                <p class="header-sub">Track report versions, approval status, and Head Division return notes.</p>
+                <p class="header-sub">Track report versions, approval status, and Div Head return notes.</p>
               </div>
             </div>
           </div>
@@ -1926,7 +1945,7 @@
     }
 
     /* ==========================================================================
-       ROLE 2: FA TRAINING HEAD DIVISION (WEB)
+       ROLE 2: FA TRAINING DIV HEAD (WEB)
        ========================================================================== */
     function renderHeadDivision() {
       const v = state.headView;
@@ -1942,7 +1961,7 @@
           <div class="header-band">
             <div class="header-inner">
               <div>
-                <div class="header-kicker">FA Training Head Division · Monday, 30 Nov 2026</div>
+                <div class="header-kicker">FA Training Div Head · Monday, 30 Nov 2026</div>
                 <h1 class="header-title">Welcome, Budi</h1>
                 <p class="header-sub">${pendingVal} records await validation and ${highRisk} crew are at high FAC risk.</p>
               </div>
@@ -1978,6 +1997,16 @@
                       <span style="font-size:12.5px; color:var(--ga-neutral-500);">${r.batch} · Requested by ${r.instructor}</span>
                     </div>
                     <button class="btn btn-sm btn-primary" onclick="state.headView='records'; state.headRecordsTab='validation'; state.drawer={type:'record_detail', payload:'${r.id}'}; render()">Review</button>
+                  </div>
+                `).join('')}
+                ${state.records.filter(r => r.escalation && r.escalation.status !== 'REINFORCEMENT_SCHEDULED').map(r => `
+                  <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border:1px solid #F9C6C9; background:#FFF8F8; border-radius:14px; gap:10px;">
+                    <div>
+                      <span class="badge badge-error">Failed Re-Exam</span>
+                      <strong style="display:block; margin-top:4px; font-size:14px;">${r.trainee} · ${r.material}</strong>
+                      <span style="font-size:12.5px; color:var(--ga-neutral-500);">Re-exam ${(r.reExams || []).map(x => x.score).join(' → ')} · ${getStatusBadge(r.escalation.status).replace(/<[^>]+>/g, '')}</span>
+                    </div>
+                    <button class="btn btn-sm btn-primary" onclick="state.headView='records'; state.headRecordsTab='escalation'; render()">Follow Up</button>
                   </div>
                 `).join('')}
                 <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border:1px solid var(--ga-surface-border); border-radius:14px; gap:10px;">
@@ -2017,7 +2046,7 @@
               <div class="card card-sm" style="background:linear-gradient(135deg, #F3F0FF 0%, #EAF3FC 100%); border-color:#D6D0F7;">
                 <div style="display:flex; align-items:center; gap:6px; color:#5B21B6; font-size:12px; font-weight:700; margin-bottom:6px;">${ICONS.sparkle} AI INSIGHT</div>
                 <strong style="font-size:15px; display:block; margin-bottom:4px;">${highRisk} crew at HIGH FAC risk</strong>
-                <p style="font-size:13px; color:var(--ga-neutral-600); margin:0 0 12px;">AI recommends forwarding priority batches to Cabin Planning Assignment before the 12-month deadline.</p>
+                <p style="font-size:13px; color:var(--ga-neutral-600); margin:0 0 12px;">FAC expiry list received from Planning &amp; Assignment (30 Nov). AI flags crew who may not finish their training before the FAC expires.</p>
                 <button class="btn btn-sm btn-ai" onclick="state.headView='compliance'; state.headComplianceTab='fac_risk'; render()">Open FAC Risk Prediction</button>
               </div>
             </div>
@@ -2030,9 +2059,9 @@
           <div class="header-band">
             <div class="header-inner">
               <div>
-                <div class="header-kicker">Training Records · UC-07 & UC-08</div>
+                <div class="header-kicker">Training Records · UC-07, UC-08 & UC-20</div>
                 <h1 class="header-title">Validation & AI Findings</h1>
-                <p class="header-sub">Review auto-flagged No-Show/Re-Exam records, approve revisions, and confirm AI anomalies.</p>
+                <p class="header-sub">Review flagged records, approve revisions, confirm AI anomalies, and follow up failed re-exams.</p>
               </div>
               ${state.headRecordsTab === 'validation' ? `
                 <button class="btn btn-primary" ${state.valSelectedIds.length === 0 ? 'disabled' : ''} onclick="batchValidateSelected()">Validate Selected (${state.valSelectedIds.length})</button>
@@ -2045,9 +2074,33 @@
           <div class="subtabs">
             <button class="subtab ${state.headRecordsTab === 'validation' ? 'active' : ''}" onclick="state.headRecordsTab='validation'; render()">Validation Queue (UC-07)</button>
             <button class="subtab ${state.headRecordsTab === 'ai_findings' ? 'active' : ''}" onclick="state.headRecordsTab='ai_findings'; render()">AI Findings (UC-08) · ${state.aiFindings.filter(a => a.status === 'OPEN').length}</button>
+            <button class="subtab ${state.headRecordsTab === 'escalation' ? 'active' : ''}" onclick="state.headRecordsTab='escalation'; render()">Failed Re-Exam (UC-20) · ${state.records.filter(r => r.escalation && r.escalation.status !== 'REINFORCEMENT_SCHEDULED').length}</button>
           </div>
 
-          ${state.headRecordsTab === 'validation' ? `
+          ${state.headRecordsTab === 'escalation' ? `
+            <div class="card card-sm" style="margin-bottom:14px; background:var(--ga-info-050); border-color:var(--ga-info-200); font-size:13px; color:var(--ga-brand-navy);">
+              Flow: Instructor reports a failed re-exam → you report it to <strong>Planning &amp; Assignment</strong> (outside DTRS, via email/memo) → they schedule <strong>coaching</strong> → then <strong>reinforcement training</strong>. Record each step here.
+            </div>
+            <div class="card">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Trainee</th><th>Exam history</th><th>Reported by</th><th>Status</th><th>Schedule</th><th>Action</th></tr></thead>
+                  <tbody>
+                    ${state.records.filter(r => r.escalation).map(r => `
+                      <tr>
+                        <td><strong>${r.trainee}</strong><br/><span style="font-size:12px; color:var(--ga-neutral-500);">${r.batch} · ${r.material}</span></td>
+                        <td style="font-size:12.5px;">Exam ${r.score}<br/>Re-exam ${(r.reExams || []).map(x => x.score).join(' → ')}</td>
+                        <td style="font-size:12.5px;">${r.escalation.reportedBy}<br/><span style="color:var(--ga-neutral-500);">${r.escalation.reportedAt}</span><br/><em style="color:var(--ga-neutral-600);">"${r.escalation.note}"</em></td>
+                        <td>${getStatusBadge(r.escalation.status)}</td>
+                        <td style="font-size:12.5px;">${r.escalation.paAt ? 'To P&amp;A: ' + r.escalation.paAt + '<br/>' : ''}${r.escalation.coachingDate ? 'Coaching: ' + r.escalation.coachingDate + '<br/>' : ''}${r.escalation.reinforcementDate ? 'Reinforcement: ' + r.escalation.reinforcementDate : ''}${!r.escalation.paAt ? '—' : ''}</td>
+                        <td>${r.escalation.status === 'REINFORCEMENT_SCHEDULED' ? `<span style="font-size:12.5px; color:var(--ga-success-600); font-weight:600;">${ICONS.check} Complete</span>` : `<button class="btn btn-xs btn-primary" onclick="state.modal={type:'esc_step', payload:'${r.id}'}; render()">${r.escalation.status === 'REPORTED_TO_DIV_HEAD' ? 'Mark Reported to P&amp;A' : r.escalation.status === 'REPORTED_TO_PA' ? 'Set Coaching Date' : 'Set Reinforcement Date'}</button>`}</td>
+                      </tr>
+                    `).join('') || `<tr><td colspan="6" style="text-align:center; color:var(--ga-neutral-500);">No failed re-exam reported.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : state.headRecordsTab === 'validation' ? `
             <div class="card">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
                 <div style="display:flex; gap:8px;">
@@ -2122,8 +2175,9 @@
               <div>
                 <div class="header-kicker">Compliance · UC-10 & UC-11</div>
                 <h1 class="header-title">Mandatory Training & FAC Risk</h1>
-                <p class="header-sub">Proactive 12-month DJPU FAC compliance monitoring with AI Risk Prediction.</p>
+                <p class="header-sub">FAC expiry data comes from Planning &amp; Assignment; DTRS adds training readiness and AI risk.</p>
               </div>
+              <button class="btn btn-glass" onclick="importFacList()">Import FAC Expiry List</button>
             </div>
           </div>
         `;
@@ -2158,6 +2212,10 @@
               `).join('')}
             </div>
           ` : `
+            <div class="card card-sm" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; background:var(--ga-info-050); border-color:var(--ga-info-200);">
+              <span style="font-size:13px; color:var(--ga-brand-navy);"><strong>Source: Planning &amp; Assignment</strong> · FAC expiry list (Excel) imported ${state.facImportedAt} · 48 crew</span>
+              <span style="font-size:12px; color:var(--ga-neutral-500);">Planning &amp; Assignment is outside DTRS — the list is received by email and imported here.</span>
+            </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
               ${['ALL', 'HIGH', 'MEDIUM', 'LOW', 'NOT_AVAILABLE'].map(lv => `
                 <button class="btn btn-xs ${state.facRiskFilter === lv ? 'btn-primary' : 'btn-secondary'}" onclick="state.facRiskFilter='${lv}'; render()">${lv.replace('_', ' ')}</button>
@@ -2168,7 +2226,7 @@
               <div class="card">
                 <div class="table-wrap">
                   <table>
-                    <thead><tr><th>Crew</th><th>AI Risk Score</th><th>Level</th><th>FAC Expiry</th><th>Cabin Planning</th></tr></thead>
+                    <thead><tr><th>Crew</th><th>AI Risk Score</th><th>Level</th><th>FAC Expiry</th><th>Follow-up</th></tr></thead>
                     <tbody>
                       ${riskList.map(f => `
                         <tr style="cursor:pointer; ${f.id === state.selectedFacRiskId ? 'background:#EAF3FC;' : ''}" onclick="state.selectedFacRiskId='${f.id}'; render()">
@@ -2185,7 +2243,7 @@
                           </td>
                           <td>${getStatusBadge(f.level)}</td>
                           <td>${f.expiry}</td>
-                          <td><span class="badge ${f.forward === 'SENT' ? 'badge-success' : 'badge-neutral'}">${f.forward === 'SENT' ? 'SENT' : 'NOT SENT'}</span></td>
+                          <td><span class="badge ${f.followUp === 'FOLLOWED_UP' ? 'badge-success' : 'badge-neutral'}">${f.followUp === 'FOLLOWED_UP' ? 'FOLLOWED UP' : 'OPEN'}</span></td>
                         </tr>
                       `).join('')}
                     </tbody>
@@ -2207,14 +2265,15 @@
                 </div>
 
                 ${selRisk.recommended.length ? `
-                  <strong style="font-size:12px; color:var(--ga-neutral-500); display:block; margin-bottom:8px;">RECOMMENDED CLASS BATCHES</strong>
+                  <strong style="font-size:12px; color:var(--ga-neutral-500); display:block; margin-bottom:8px;">AVAILABLE CLASS BATCHES (FOR COORDINATION)</strong>
                   <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
                     ${selRisk.recommended.map(rc => `<div style="border:1px solid var(--ga-info-200); background:var(--ga-info-050); border-radius:12px; padding:10px 12px; font-size:12.5px; font-weight:600; color:var(--ga-brand-navy);">${rc}</div>`).join('')}
                   </div>
                   <div style="display:flex; gap:8px;">
                     <button class="btn btn-sm btn-secondary" style="flex:1;" onclick="showToast('Prediction dismissed')">Dismiss</button>
-                    <button class="btn btn-sm btn-primary" style="flex:1;" onclick="forwardFacRisk('${selRisk.id}')">${selRisk.forward === 'SENT' ? 'Forwarded ✓' : 'Accept & Forward'}</button>
+                    <button class="btn btn-sm btn-primary" style="flex:1;" onclick="markFacFollowUp('${selRisk.id}')">${selRisk.followUp === 'FOLLOWED_UP' ? 'Followed Up ✓' : 'Mark as Followed Up'}</button>
                   </div>
+                  <p style="font-size:11.5px; color:var(--ga-neutral-500); margin:10px 0 0;">Class scheduling is done by Planning &amp; Assignment outside DTRS. Coordinate with them (email/memo), then mark as followed up.</p>
                 ` : `<p style="font-size:13px; color:var(--ga-neutral-500);">No urgent class recommendation required.</p>`}
               </div>
             </div>
@@ -2510,7 +2569,7 @@
       }
       return `
         <h3 style="margin:0 0 8px; text-transform:capitalize;">${t.replace('_', ' ')}</h3>
-        <p style="color:var(--ga-neutral-600); font-size:13.5px;">Reference master table configured for Garuda Indonesia Training Center (12-month Recurrent FAC validity, 75.00 passing score, HO Training Record & Cabin Planning Assignment external endpoints).</p>
+        <p style="color:var(--ga-neutral-600); font-size:13.5px;">Reference master table configured for Garuda Indonesia Training Center (12-month Recurrent FAC validity, 75.00 passing score, HO Training Record external endpoint; FAC expiry list and class roster are received as files from Planning &amp; Assignment).</p>
       `;
     }
 
@@ -2536,9 +2595,16 @@
       if (a) { a.status = st; addAudit('UPDATE', 'ai_anomaly_finding', id); showToast(`AI finding marked ${st}`, 'success'); render(); }
     }
 
-    function forwardFacRisk(id) {
+    function markFacFollowUp(id) {
       const f = state.facRisks.find(x => x.id === id);
-      if (f) { f.forward = 'SENT'; addAudit('UPDATE', 'fac_risk_prediction', id); showToast(`Forwarded ${f.name} priority schedule to Cabin Planning Assignment`, 'success'); render(); }
+      if (f) { f.followUp = 'FOLLOWED_UP'; addAudit('UPDATE', 'fac_risk_prediction', id); showToast(`${f.name} marked as followed up with Planning & Assignment`, 'success'); render(); }
+    }
+
+    function importFacList() {
+      state.facImportedAt = '30 Nov 2026 · ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      addAudit('CREATE', 'fac_import', 'PA_FAC_LIST');
+      showToast('FAC expiry list from Planning & Assignment imported (48 crew)', 'success');
+      render();
     }
 
     function quickValidateAllForDemo() {
@@ -2596,18 +2662,26 @@
           </div>
 
           <div style="padding:16px 18px;">
-            <h4 style="margin:0 0 10px; font-size:14px;">Active Session Today</h4>
-            <div class="card card-sm" style="margin-bottom:14px;">
+            <h4 style="margin:0 0 10px; font-size:14px;">Today · FA-REC-24-07</h4>
+            <div class="card card-sm" style="margin-bottom:10px;">
               <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-                <span class="badge badge-navy">FA-REC-24-07</span>
+                <span class="badge badge-navy">Class · 08:00–10:00</span>
                 ${getStatusBadge(ekoRec.attendance)}
               </div>
               <strong style="font-size:15px; display:block; margin-bottom:4px;">Safety & Emergency Procedures</strong>
-              <span style="font-size:12px; color:var(--ga-neutral-500); display:block; margin-bottom:12px;">08:00–10:00 · Room B-201 · Rina Wulandari</span>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <button class="btn btn-sm btn-primary" onclick="state.traineeView='scan'; render()">${ICONS.qr} Scan QR</button>
-                <button class="btn btn-sm btn-secondary" onclick="openTraineeExam()">Start Exam</button>
+              <span style="font-size:12px; color:var(--ga-neutral-500); display:block; margin-bottom:10px;">Room B-201 · Rina Wulandari</span>
+              ${ekoRec.attendance === 'NO_SHOW'
+                ? `<button class="btn btn-sm btn-primary" style="width:100%;" onclick="state.traineeView='scan'; state.traineeScanMode='attendance'; render()">${ICONS.qr} Scan Attendance QR</button>`
+                : `<div style="font-size:12px; color:var(--ga-success-600); font-weight:600;">${ICONS.check} Attendance recorded at ${ekoRec.scanTime}</div>`}
+            </div>
+            <div class="card card-sm" style="margin-bottom:14px; border-color:var(--ga-info-200);">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span class="badge badge-info">Exam · 14:00–15:00</span>
+                ${state.traineeExamCheckedIn ? getStatusBadge('CHECKED_IN') : '<span class="badge badge-neutral">Not started</span>'}
               </div>
+              <strong style="font-size:15px; display:block; margin-bottom:4px;">SEP Final Exam</strong>
+              <span style="font-size:12px; color:var(--ga-neutral-500); display:block; margin-bottom:10px;">Scan the QR Test shown by the instructor. No need to scan attendance again.</span>
+              <button class="btn btn-sm btn-primary" style="width:100%;" onclick="${state.traineeExamCheckedIn ? 'openTraineeExam()' : "state.traineeView='scan'; state.traineeScanMode='test'; render()"}">${state.traineeExamCheckedIn ? 'Continue Exam' : ICONS.qr + ' Scan QR Test'}</button>
             </div>
 
             <div class="card card-sm" style="background:linear-gradient(135deg,#F3F0FF,#EAF3FC); border-color:#D6D0F7;">
@@ -2638,16 +2712,25 @@
       } else if (v === 'scan') {
         screen = `
           <div style="padding:18px; text-align:center;">
-            <h3 style="margin:0 0 4px;">Scan Attendance QR (UC-14)</h3>
-            <p style="font-size:12.5px; color:var(--ga-neutral-500); margin:0;">Point camera at instructor's projector QR code</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:12px; background:var(--ga-page-tint); padding:4px; border-radius:12px;">
+              <button class="btn btn-xs ${state.traineeScanMode === 'attendance' ? 'btn-primary' : 'btn-secondary'}" onclick="state.traineeScanMode='attendance'; render()">Attendance QR</button>
+              <button class="btn btn-xs ${state.traineeScanMode === 'test' ? 'btn-primary' : 'btn-secondary'}" onclick="state.traineeScanMode='test'; render()">QR Test</button>
+            </div>
+            <h3 style="margin:0 0 4px;">${state.traineeScanMode === 'test' ? 'Scan QR Test (UC-15)' : 'Scan Attendance QR (UC-14)'}</h3>
+            <p style="font-size:12.5px; color:var(--ga-neutral-500); margin:0;">${state.traineeScanMode === 'test' ? 'Scan the exam QR shown by the instructor to start the exam' : "Point camera at instructor's projector QR code"}</p>
             <div class="scanner-box">
               <div class="scan-line"></div>
               <span style="color:rgba(255,255,255,0.45); font-size:12px;">Camera Active</span>
             </div>
             <div style="display:flex; flex-direction:column; gap:8px; margin-top:16px;">
-              <button class="btn btn-primary" onclick="traineeScanQR('VALID')">Scan Valid Session QR (FA-REC-24-07)</button>
-              <button class="btn btn-sm btn-danger-soft" onclick="traineeScanQR('EXPIRED')">Simulate Expired QR</button>
-              <button class="btn btn-sm btn-danger-soft" onclick="traineeScanQR('WRONG')">Simulate Wrong Material QR</button>
+              ${state.traineeScanMode === 'test' ? `
+                <button class="btn btn-primary" onclick="traineeScanTestQR('VALID')">Scan Valid QR Test (SEP Final Exam)</button>
+                <button class="btn btn-sm btn-danger-soft" onclick="traineeScanTestQR('EXPIRED')">Simulate Expired QR Test</button>
+              ` : `
+                <button class="btn btn-primary" onclick="traineeScanQR('VALID')">Scan Valid Session QR (FA-REC-24-07)</button>
+                <button class="btn btn-sm btn-danger-soft" onclick="traineeScanQR('EXPIRED')">Simulate Expired QR</button>
+                <button class="btn btn-sm btn-danger-soft" onclick="traineeScanQR('WRONG')">Simulate Wrong Material QR</button>
+              `}
             </div>
           </div>
         `;
@@ -2743,7 +2826,7 @@
         <div class="mobile-stage">
           <div class="phone-frame">
             <div class="phone-status">
-              <span>09:41</span>
+              <span>13:58</span>
               <span>GITC Mobile · 5G</span>
             </div>
             <div class="phone-screen">${screen}</div>
@@ -2763,10 +2846,23 @@
       if (mode === 'EXPIRED') { showToast('Scan rejected: QR code has expired (UC-14 Alt 2.1)', 'error'); return; }
       if (mode === 'WRONG') { showToast('Scan rejected: QR does not match today\'s material', 'error'); return; }
       const rec = state.records.find(r => r.nip === '199808302021');
+      if (rec && rec.attendance !== 'NO_SHOW') { showToast(`Attendance already recorded at ${rec.scanTime}. For the exam, scan the QR Test.`, 'info'); state.traineeView = 'home'; render(); return; }
       if (rec) { rec.attendance = 'PRESENT'; rec.scanTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
       addAudit('CREATE', 'attendance', 'TR005');
-      showToast('Attendance recorded as PRESENT! Online Exam unlocked.', 'success');
+      showToast('Attendance recorded as PRESENT!', 'success');
       state.traineeView = 'home';
+      render();
+    }
+
+    function traineeScanTestQR(mode) {
+      if (mode === 'EXPIRED') { showToast('Scan rejected: QR Test has expired', 'error'); return; }
+      const rec = state.records.find(r => r.nip === '199808302021');
+      if (!rec || rec.attendance === 'NO_SHOW') { showToast('Access denied: no attendance record for this class today (UC-15 Alt 1.1)', 'error'); return; }
+      state.traineeExamCheckedIn = true;
+      state.examCheckins = Math.min(28, state.examCheckins + 1);
+      addAudit('CREATE', 'exam_checkin', 'TR005');
+      showToast(`Exam check-in OK. Attendance from ${rec.scanTime} reused, no second attendance scan.`, 'success');
+      state.traineeView = 'exam';
       render();
     }
 
@@ -2776,6 +2872,7 @@
         showToast('Access denied: Please scan attendance QR first (UC-15 Alt 1.1)', 'error');
         return;
       }
+      if (!state.traineeExamCheckedIn) { state.traineeView = 'scan'; state.traineeScanMode = 'test'; showToast('Scan the QR Test to start the exam', 'info'); render(); return; }
       state.traineeView = 'exam';
       render();
     }
@@ -2933,7 +3030,7 @@
             <div class="drawer-header" style="background:linear-gradient(135deg,#002561,#0066B3); color:#fff;">
               <div>
                 <div style="display:flex; align-items:center; gap:6px; font-weight:700;">${ICONS.sparkle} AI Assistant (UC-13)</div>
-                <span style="font-size:11.5px; color:var(--ga-dark-label);">Read-only · Scoped to ${state.currentUser.role.replace('_', ' ')}</span>
+                <span style="font-size:11.5px; color:var(--ga-dark-label);">Read-only · Scoped to ${{INSTRUCTOR:'Instructor',HEAD_DIVISION:'Div Head',TRAINEE:'Trainee'}[state.currentUser.role]}</span>
               </div>
               <button style="color:#fff;" onclick="state.aiDrawerOpen=false; render()">${ICONS.x}</button>
             </div>
@@ -3060,7 +3157,7 @@
                   </div>
                 </div>
                 <div class="drawer-footer">
-                  <button class="btn btn-primary" onclick="sendMandatoryReminder('${c.id}')">Send Reminder to Trainee & Cabin Planning</button>
+                  <button class="btn btn-primary" onclick="sendMandatoryReminder('${c.id}')">Send Reminder to Trainee</button>
                 </div>
               </div>
             </div>
@@ -3146,11 +3243,96 @@
                     <div><label class="label">Duration (minutes)</label><input class="input" type="number" value="60" /></div>
                     <div><label class="label">Passing Score</label><input class="input" value="75 (from material)" disabled /></div>
                   </div>
-                  <div style="background:var(--ga-info-050); padding:10px 12px; border-radius:10px; font-size:12.5px; color:var(--ga-brand-navy);">Only trainees with recorded attendance can start this exam (UC-15).</div>
+                  <div style="background:var(--ga-info-050); padding:10px 12px; border-radius:10px; font-size:12.5px; color:var(--ga-brand-navy);">Trainees start the exam by scanning the QR Test. Trainees already marked present this morning do not need to scan the attendance QR again (UC-15).</div>
                 </div>
                 <div class="drawer-footer">
                   <button class="btn btn-sm btn-secondary" onclick="state.modal=null; render()">Cancel</button>
                   <button class="btn btn-sm btn-primary" onclick="state.examOpen=true; state.modal=null; showToast('Online Exam opened for eligible trainees','success'); render()">Open Exam Now</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (state.modal.type === 'exam_qr') {
+          html += `
+            <div class="overlay overlay-center" onclick="if(event.target===this){state.modal=null; render();}">
+              <div class="modal" style="max-width:460px;">
+                <div class="drawer-header"><strong>QR Test — SEP Final Exam</strong><button onclick="state.modal=null; render()">${ICONS.x}</button></div>
+                <div class="drawer-body" style="text-align:center;">
+                  <span class="badge badge-navy" style="margin-bottom:10px;">FA-REC-24-07 · 14:00–15:00 · Room B-201</span>
+                  <div style="background:#fff; width:210px; height:210px; margin:6px auto 12px; border:1px solid var(--ga-surface-border); border-radius:18px; padding:16px; display:flex; align-items:center; justify-content:center;">${renderCrispQR()}</div>
+                  <p style="font-size:12.5px; color:var(--ga-neutral-500); margin:0 0 12px;">Token: ${state.examQrToken}</p>
+                  <div style="background:var(--ga-info-050); padding:10px 12px; border-radius:10px; font-size:12.5px; color:var(--ga-brand-navy); text-align:left;">This QR is only for starting the exam. Trainees who scanned the attendance QR this morning go straight to the exam — no second attendance scan. Trainees with no attendance record today are rejected.</div>
+                  <div style="font-size:26px; font-weight:800; color:var(--ga-brand-navy); margin-top:14px;">${state.examCheckins} <span style="font-size:14px; color:var(--ga-neutral-500); font-weight:600;">/ 28 checked in</span></div>
+                </div>
+                <div class="drawer-footer">
+                  <button class="btn btn-sm btn-secondary" onclick="state.examCheckins=Math.min(28,state.examCheckins+1); render()">+ Simulate Check-in</button>
+                  <button class="btn btn-sm btn-primary" onclick="state.modal=null; render()">Done</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (state.modal.type === 'reexam') {
+          const r = state.records.find(x => x.id === state.modal.payload);
+          const n = (r.reExams || []).length + 1;
+          html += `
+            <div class="overlay overlay-center" onclick="if(event.target===this){state.modal=null; render();}">
+              <div class="modal" style="max-width:460px;">
+                <div class="drawer-header"><strong>Record Re-Exam #${n} — ${r.trainee}</strong><button onclick="state.modal=null; render()">${ICONS.x}</button></div>
+                <div class="drawer-body" style="display:flex; flex-direction:column; gap:12px;">
+                  <div style="background:var(--ga-success-050); padding:10px 12px; border-radius:10px; font-size:12.5px; color:var(--ga-success-600);">Re-exam is run directly by the instructor. No approval from FA Training Div Head is needed, and it can be repeated if the trainee still fails (UC-18).</div>
+                  <div class="grid-2">
+                    <div><label class="label">First exam score</label><input class="input" value="${r.score}" disabled /></div>
+                    <div><label class="label">Previous re-exams</label><input class="input" value="${(r.reExams || []).map(x => '#' + x.no + ': ' + x.score).join(', ') || 'None'}" disabled /></div>
+                  </div>
+                  <div class="grid-2">
+                    <div><label class="label">Re-exam date</label><input class="input" value="30 Nov 2026" disabled /></div>
+                    <div><label class="label">Re-exam score *</label><input id="reexam-score" class="input" type="number" min="0" max="100" placeholder="0–100" /></div>
+                  </div>
+                </div>
+                <div class="drawer-footer">
+                  <button class="btn btn-sm btn-secondary" onclick="state.modal=null; render()">Cancel</button>
+                  <button class="btn btn-sm btn-primary" onclick="saveReExam('${r.id}')">Save Result</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (state.modal.type === 'escalate') {
+          const r = state.records.find(x => x.id === state.modal.payload);
+          html += `
+            <div class="overlay overlay-center" onclick="if(event.target===this){state.modal=null; render();}">
+              <div class="modal" style="max-width:460px;">
+                <div class="drawer-header"><strong>Report Failed Re-Exam to Div Head (UC-19)</strong><button onclick="state.modal=null; render()">${ICONS.x}</button></div>
+                <div class="drawer-body" style="display:flex; flex-direction:column; gap:12px;">
+                  <div><strong style="font-size:15px;">${r.trainee}</strong><div style="font-size:12.5px; color:var(--ga-neutral-500);">${r.batch} · ${r.material}</div></div>
+                  <div style="background:var(--ga-error-050); padding:10px 12px; border-radius:10px; font-size:13px;">First exam ${r.score} · Re-exam ${(r.reExams || []).map(x => '#' + x.no + ' = ' + x.score).join(', ')} — still below 75.</div>
+                  <div><label class="label">Note for FA Training Div Head *</label><textarea id="esc-note" class="textarea" rows="3" placeholder="e.g. Weak on evacuation commands, needs coaching"></textarea></div>
+                  <p style="font-size:12px; color:var(--ga-neutral-500); margin:0;">Div Head will forward this to Planning &amp; Assignment to schedule coaching and reinforcement training.</p>
+                </div>
+                <div class="drawer-footer">
+                  <button class="btn btn-sm btn-secondary" onclick="state.modal=null; render()">Cancel</button>
+                  <button class="btn btn-sm btn-danger" onclick="submitEscalation('${r.id}')">Send Report</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (state.modal.type === 'esc_step') {
+          const r = state.records.find(x => x.id === state.modal.payload);
+          const st = r.escalation.status;
+          const cfg = st === 'REPORTED_TO_DIV_HEAD' ? { t: 'Mark as Reported to Planning & Assignment', l: 'Date reported (email/memo)', v: '30 Nov 2026' }
+            : st === 'REPORTED_TO_PA' ? { t: 'Record Coaching Schedule', l: 'Coaching date (from Planning & Assignment)', v: '03 Dec 2026' }
+            : { t: 'Record Reinforcement Training Schedule', l: 'Reinforcement training date (from Planning & Assignment)', v: '10 Dec 2026' };
+          html += `
+            <div class="overlay overlay-center" onclick="if(event.target===this){state.modal=null; render();}">
+              <div class="modal" style="max-width:440px;">
+                <div class="drawer-header"><strong>${cfg.t}</strong><button onclick="state.modal=null; render()">${ICONS.x}</button></div>
+                <div class="drawer-body" style="display:flex; flex-direction:column; gap:12px;">
+                  <div><strong>${r.trainee}</strong> <span style="font-size:12.5px; color:var(--ga-neutral-500);">· ${r.material}</span></div>
+                  <div><label class="label">${cfg.l}</label><input id="esc-date" class="input" value="${cfg.v}" /></div>
+                  <p style="font-size:12px; color:var(--ga-neutral-500); margin:0;">Planning &amp; Assignment is outside DTRS. DTRS only records the status.</p>
+                </div>
+                <div class="drawer-footer">
+                  <button class="btn btn-sm btn-secondary" onclick="state.modal=null; render()">Cancel</button>
+                  <button class="btn btn-sm btn-primary" onclick="advanceEscalation('${r.id}')">Save Status</button>
                 </div>
               </div>
             </div>
@@ -3191,7 +3373,7 @@
         r.revision = { id: 'REV' + Math.floor(Math.random() * 90 + 10), field, oldVal: field === 'score' ? (r.score ?? '—') : r.attendance, newVal, reason, evidence: ev, status: 'PENDING', time: 'Just now' };
         addAudit('CREATE', 'revision_request', r.revision.id);
         state.modal = null;
-        showToast('Revision submitted! Pending Head Division approval.', 'success');
+        showToast('Revision submitted! Pending Div Head approval.', 'success');
         render();
       }
     }
@@ -3233,13 +3415,54 @@
       render();
     }
 
+    function saveReExam(recId) {
+      const v = document.getElementById('reexam-score').value.trim();
+      const score = Number(v);
+      if (v === '' || isNaN(score) || score < 0 || score > 100) { showToast('Enter a re-exam score between 0 and 100', 'error'); return; }
+      const r = state.records.find(x => x.id === recId);
+      r.reExams = r.reExams || [];
+      const no = r.reExams.length + 1;
+      r.reExams.push({ no, score, date: '30 Nov 2026' });
+      if (score >= 75) { r.result = 'PASS'; r.flag = null; }
+      else { r.flag = `Re-exam #${no} failed (${score})`; }
+      addAudit('CREATE', 'exam_result', `RE_EXAM_${no}_${score}`);
+      state.modal = null;
+      showToast(score >= 75 ? `${r.trainee} passed on re-exam #${no} (${score})` : `Re-exam #${no} failed (${score}). Record another re-exam or report to Div Head.`, score >= 75 ? 'success' : 'error');
+      render();
+    }
+
+    function submitEscalation(recId) {
+      const note = document.getElementById('esc-note').value.trim();
+      if (!note) { showToast('Please add a note for the Div Head', 'error'); return; }
+      const r = state.records.find(x => x.id === recId);
+      r.escalation = { id: 'ESC' + Math.floor(Math.random() * 90 + 10), status: 'REPORTED_TO_DIV_HEAD', reportedBy: 'Rina Wulandari', reportedAt: '30 Nov 2026 · ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), note, paAt: null, coachingDate: null, reinforcementDate: null };
+      addAudit('CREATE', 'reexam_escalation', r.escalation.id);
+      state.notifications.unshift({ id: 'N' + Date.now(), type: 'VALIDATION', title: 'Failed re-exam reported', body: `${r.trainee} · ${r.material}`, time: 'Just now', read: false });
+      state.modal = null;
+      showToast(`${r.trainee} reported to FA Training Div Head`, 'success');
+      render();
+    }
+
+    function advanceEscalation(recId) {
+      const r = state.records.find(x => x.id === recId);
+      const d = document.getElementById('esc-date').value.trim();
+      const e = r.escalation;
+      if (e.status === 'REPORTED_TO_DIV_HEAD') { e.status = 'REPORTED_TO_PA'; e.paAt = d; }
+      else if (e.status === 'REPORTED_TO_PA') { e.status = 'COACHING_SCHEDULED'; e.coachingDate = d; }
+      else if (e.status === 'COACHING_SCHEDULED') { e.status = 'REINFORCEMENT_SCHEDULED'; e.reinforcementDate = d; }
+      addAudit('UPDATE', 'reexam_escalation', `${e.id}_${e.status}`);
+      state.modal = null;
+      showToast(`Status updated: ${getStatusBadge(e.status).replace(/<[^>]+>/g, '')}`, 'success');
+      render();
+    }
+
     function sendMandatoryReminder(crewId) {
       const c = state.mandatoryCrew.find(x => x.id === crewId);
       if (c) {
         c.reminded = true;
         state.drawer = null;
         addAudit('CREATE', 'notification', crewId);
-        showToast(`Reminder sent to ${c.name} & Cabin Planning Assignment`, 'success');
+        showToast(`Reminder sent to ${c.name}`, 'success');
         render();
       }
     }
