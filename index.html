@@ -934,6 +934,10 @@
       loginTab: 'signin',
       loginEmail: '',
       loginError: null,
+      regDone: null,
+      registrations: [
+        { id: 'REG01', name: 'Andi Prasetyo', email: 'andi.p@garuda-indonesia.com', nip: '200001152023', role: 'TRAINEE', rank: 'FA', unit: 'Base CGK', at: '29 Nov 2026 · 19:42', status: 'PENDING' }
+      ],
 
       // Navigation
       instructorView: 'dashboard',
@@ -1182,15 +1186,24 @@
        ========================================================================== */
     function loginAs(email) {
       const clean = (email || '').trim().toLowerCase();
-      if (clean === 'andi.p@garuda-indonesia.com') {
-        state.loginError = { title: 'Account not registered (UC-01 Alt 2.2)', msg: 'Your Office 365 account is not assigned to any role in DTRS. Please contact IT Admin GITC.' };
+      const reg = state.registrations.find(r => r.email === clean);
+      if (reg && reg.status === 'PENDING') {
+        state.loginError = { title: 'Registration pending approval', msg: 'Your registration has been received and is waiting for approval by FA Training Div Head (UC-21).' };
+        render(); return;
+      }
+      if (reg && reg.status === 'REJECTED') {
+        state.loginError = { title: 'Registration rejected', msg: 'Your registration was rejected by FA Training Div Head. Check your NIP and role, then register again.' };
+        render(); return;
+      }
+      if (clean === 'unregistered@garuda-indonesia.com') {
+        state.loginError = { title: 'Account not registered', msg: 'This Office 365 account has no DTRS account yet. Open the Register tab to create one (UC-01).' };
         render(); return;
       }
       if (clean === 'sari.m@garuda-indonesia.com') {
         state.loginError = { title: 'Account inactive', msg: 'This account is INACTIVE (account_status). Please contact FA Training Div Head.' };
         render(); return;
       }
-      const user = DEMO_USERS[clean];
+      const user = DEMO_USERS[clean] || (reg && reg.status === 'ACTIVE' ? { role: reg.role === 'INSTRUCTOR' ? 'INSTRUCTOR' : 'TRAINEE', ...DEMO_USERS[reg.role === 'INSTRUCTOR' ? 'rina.wulandari@garuda-indonesia.com' : 'eko.saputra@garuda-indonesia.com'], name: reg.name, email: reg.email, nip: reg.nip } : null);
       if (!user) {
         state.loginError = { title: 'Incorrect email or password (UC-01 Alt 2.1)', msg: 'Office 365 could not verify your credentials. Use a registered @garuda-indonesia.com account or click a Quick Demo button below.' };
         render(); return;
@@ -1202,6 +1215,28 @@
       state.aiMessages = [];
       addAudit('LOGIN', 'user_account', user.nip);
       showToast(`Signed in as ${user.name} (${{INSTRUCTOR:'Instructor',HEAD_DIVISION:'FA Training Div Head',TRAINEE:'Trainee'}[user.role]})`, 'success');
+      render();
+    }
+
+    function submitRegistration() {
+      const v = id => (document.getElementById(id).value || '').trim();
+      const name = v('reg-name'), nip = v('reg-nip'), email = v('reg-email').toLowerCase(), role = v('reg-role'), rank = v('reg-rank'), unit = v('reg-unit');
+      if (!name || !nip || !email || !unit) { state.loginError = { title: 'Incomplete form', msg: 'Full name, NIP, email, and unit are required.' }; render(); return; }
+      if (!email.endsWith('@garuda-indonesia.com')) { state.loginError = { title: 'Invalid email domain', msg: 'Use your corporate @garuda-indonesia.com Office 365 email.' }; render(); return; }
+      if (DEMO_USERS[email] || state.registrations.some(r => r.email === email && r.status !== 'REJECTED')) { state.loginError = { title: 'Email already registered', msg: 'This email already has a DTRS account or a pending registration.' }; render(); return; }
+      const r = { id: 'REG' + String(state.registrations.length + 1).padStart(2, '0'), name, email, nip, role, rank, unit, at: '30 Nov 2026 · ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), status: 'PENDING' };
+      state.registrations.push(r);
+      state.loginError = null; state.regDone = r;
+      addAudit('CREATE', 'user_account', r.id);
+      render();
+    }
+
+    function decideRegistration(id, decision) {
+      const r = state.registrations.find(x => x.id === id);
+      if (!r) return;
+      r.status = decision;
+      addAudit('UPDATE', 'user_account', `${id}_${decision}`);
+      showToast(decision === 'ACTIVE' ? `${r.name} approved — account is now ACTIVE` : `${r.name}'s registration rejected`, decision === 'ACTIVE' ? 'success' : 'error');
       render();
     }
 
@@ -1262,8 +1297,9 @@
 
             <div class="login-card">
               <div class="login-tabs">
-                <button class="login-tab ${state.loginTab === 'signin' ? 'active' : ''}" onclick="state.loginTab='signin'; render()">Sign in</button>
-                <button class="login-tab ${state.loginTab === 'help' ? 'active' : ''}" onclick="state.loginTab='help'; render()">Help & access</button>
+                <button class="login-tab ${state.loginTab === 'signin' ? 'active' : ''}" onclick="state.loginTab='signin'; state.loginError=null; render()">Sign in</button>
+                <button class="login-tab ${state.loginTab === 'register' ? 'active' : ''}" onclick="state.loginTab='register'; state.loginError=null; state.regDone=null; render()">Register</button>
+                <button class="login-tab ${state.loginTab === 'help' ? 'active' : ''}" onclick="state.loginTab='help'; state.loginError=null; render()">Help & access</button>
               </div>
 
               ${state.loginTab === 'signin' ? `
@@ -1287,11 +1323,31 @@
                   ${ICONS.microsoft} Sign in with Microsoft
                 </button>
                 <p style="font-size:11.5px; color:var(--ga-dark-muted); margin:14px 0 0; text-align:center;">
-                  Only registered & active @garuda-indonesia.com accounts can sign in. After sign-in you are redirected to your role dashboard.
+                  Only registered & approved @garuda-indonesia.com accounts can sign in. No account yet? <a href="javascript:void(0)" style="color:#1FC4F4;" onclick="state.loginTab='register'; state.loginError=null; state.regDone=null; render()">Register</a>
                 </p>
+              ` : state.loginTab === 'register' ? (state.regDone ? `
+                <div style="text-align:center; padding:8px 0;">
+                  <div style="width:52px; height:52px; margin:0 auto 12px; border-radius:50%; background:rgba(31,196,244,0.16); color:#1FC4F4; display:flex; align-items:center; justify-content:center;">${ICONS.check}</div>
+                  <strong style="display:block; font-size:16px; margin-bottom:6px;">Registration submitted</strong>
+                  <p style="font-size:13px; color:var(--ga-dark-label); margin:0 0 16px;">${state.regDone.name} (${state.regDone.role}) · status <strong style="color:#F5A524;">PENDING</strong>. You can sign in after FA Training Div Head approves your account.</p>
+                  <button class="btn btn-primary" style="width:100%;" onclick="state.loginTab='signin'; state.regDone=null; render()">Back to Sign in</button>
+                </div>
               ` : `
+                <div style="font-size:13.5px; font-weight:600; margin-bottom:10px;">Create a DTRS account (UC-01)</div>
+                ${state.loginError ? `<div class="login-error-box"><div style="color:#F4424A; flex-shrink:0; margin-top:2px;">${ICONS.alert}</div><div><strong style="display:block; margin-bottom:2px; color:#fff;">${state.loginError.title}</strong><span>${state.loginError.msg}</span></div></div>` : ''}
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <input id="reg-name" class="login-input" style="margin:0;" placeholder="Full name" value="Andi Wijaya" />
+                  <input id="reg-nip" class="login-input" style="margin:0;" placeholder="NIP" value="200102202024" />
+                  <input id="reg-email" class="login-input" style="margin:0; grid-column:1/3;" placeholder="name@garuda-indonesia.com" value="andi.wijaya@garuda-indonesia.com" />
+                  <select id="reg-role" class="login-input" style="margin:0;"><option value="TRAINEE">Trainee (cabin crew)</option><option value="INSTRUCTOR">Instructor</option></select>
+                  <select id="reg-rank" class="login-input" style="margin:0;"><option>FA</option><option>SFA</option><option>Purser</option><option>Chief Purser</option><option>— (Instructor)</option></select>
+                  <input id="reg-unit" class="login-input" style="margin:0; grid-column:1/3;" placeholder="Unit / base, e.g. Base CGK" value="Base CGK" />
+                </div>
+                <button class="btn btn-primary" style="width:100%; padding:12px; margin-top:12px;" onclick="submitRegistration()">Register</button>
+                <p style="font-size:11.5px; color:var(--ga-dark-muted); margin:12px 0 0; text-align:center;">Use your corporate Office 365 email. Your account stays PENDING until FA Training Div Head approves it.</p>
+              `) : `
                 <div style="font-size:13.5px; color:var(--ga-dark-label); line-height:1.6;">
-                  <p style="margin-top:0;"><strong>New Instructor or FA Training Staff?</strong><br/>Your corporate Office 365 account is provisioned by IT Admin GITC and mapped to your role (UC-01).</p>
+                  <p style="margin-top:0;"><strong>New Instructor or Trainee?</strong><br/>Open the Register tab, fill in your Office 365 email, NIP, and role. FA Training Div Head approves new accounts (UC-01, UC-21).</p>
                   <p style="margin-bottom:0;"><strong>Support Desk:</strong> it.gitc@garuda-indonesia.com · Ext. 4410</p>
                 </div>
               `}
@@ -1306,7 +1362,8 @@
               </div>
               <div class="demo-login-title" style="color:var(--ga-dark-muted); margin-top:8px;">Test UC-01 Error States</div>
               <div class="demo-pills">
-                <button class="btn btn-xs btn-glass" onclick="state.loginEmail='andi.p@garuda-indonesia.com'; loginAs('andi.p@garuda-indonesia.com')">Unregistered Account</button>
+                <button class="btn btn-xs btn-glass" onclick="state.loginEmail='unregistered@garuda-indonesia.com'; loginAs('unregistered@garuda-indonesia.com')">Unregistered Account</button>
+                <button class="btn btn-xs btn-glass" onclick="state.loginEmail='andi.p@garuda-indonesia.com'; loginAs('andi.p@garuda-indonesia.com')">Pending Registration</button>
                 <button class="btn btn-xs btn-glass" onclick="state.loginEmail='sari.m@garuda-indonesia.com'; loginAs('sari.m@garuda-indonesia.com')">Inactive Account</button>
                 <button class="btn btn-xs btn-glass" onclick="state.loginEmail='invalid@gmail.com'; loginAs('invalid@gmail.com')">Invalid Credentials</button>
               </div>
@@ -2009,6 +2066,15 @@
                     <button class="btn btn-sm btn-primary" onclick="state.headView='records'; state.headRecordsTab='escalation'; render()">Follow Up</button>
                   </div>
                 `).join('')}
+                ${state.registrations.filter(r => r.status === 'PENDING').length ? `
+                  <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border:1px solid var(--ga-surface-border); border-radius:14px; gap:10px;">
+                    <div>
+                      <span class="badge badge-warning">Registration</span>
+                      <strong style="display:block; margin-top:4px; font-size:14px;">${state.registrations.filter(r => r.status === 'PENDING').length} new account(s) waiting for approval</strong>
+                      <span style="font-size:12.5px; color:var(--ga-neutral-500);">Master Data › Users & Roles</span>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="state.headView='master'; state.headMasterView='master_data'; state.headMasterDataTab='users'; render()">Review</button>
+                  </div>` : ''}
                 <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border:1px solid var(--ga-surface-border); border-radius:14px; gap:10px;">
                   <div>
                     <span class="badge badge-error">High-Risk Crew</span>
@@ -2547,6 +2613,15 @@
       }
       if (t === 'users') {
         return `
+          <h3 style="margin:0 0 10px;">Registration Requests (UC-21)</h3>
+          <div class="table-wrap" style="margin-bottom:20px;">
+            <table>
+              <thead><tr><th>Name</th><th>Office 365 Email</th><th>Role</th><th>NIP</th><th>Rank · Unit</th><th>Registered</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                ${state.registrations.map(r => `<tr><td><strong>${r.name}</strong></td><td>${r.email}</td><td><span class="badge badge-info">${r.role}</span></td><td>${r.nip}</td><td>${r.rank} · ${r.unit}</td><td>${r.at}</td><td>${getStatusBadge(r.status === 'ACTIVE' ? 'APPROVED' : r.status)}</td><td>${r.status === 'PENDING' ? `<div style="display:flex; gap:6px;"><button class="btn btn-xs btn-secondary" onclick="decideRegistration('${r.id}','REJECTED')">Reject</button><button class="btn btn-xs btn-primary" onclick="decideRegistration('${r.id}','ACTIVE')">Approve</button></div>` : '—'}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
           <h3 style="margin:0 0 14px;">Users & Roles (Office 365 Accounts)</h3>
           <div class="table-wrap">
             <table>
@@ -2554,6 +2629,7 @@
               <tbody>
                 ${Object.values(DEMO_USERS).map(u => `<tr><td><strong>${u.name}</strong></td><td>${u.email}</td><td><span class="badge badge-info">${u.role}</span></td><td>${u.nip}</td><td><span class="badge badge-success">ACTIVE</span></td></tr>`).join('')}
                 <tr><td><strong>Sari Maharani</strong></td><td>sari.m@garuda-indonesia.com</td><td><span class="badge badge-neutral">TRAINEE</span></td><td>199504052019</td><td><span class="badge badge-error">INACTIVE</span></td></tr>
+                ${state.registrations.filter(r => r.status === 'ACTIVE').map(r => `<tr><td><strong>${r.name}</strong></td><td>${r.email}</td><td><span class="badge badge-info">${r.role}</span></td><td>${r.nip}</td><td><span class="badge badge-success">ACTIVE</span></td></tr>`).join('')}
               </tbody>
             </table>
           </div>
